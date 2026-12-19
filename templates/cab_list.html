@@ -1,0 +1,405 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+body {
+    background: #0a0a0a; 
+    color: #fff;
+}
+
+.container-2col {
+    display: grid; 
+    grid-template-columns: 320px 1fr; 
+    gap: 25px; 
+    padding: 40px 20px; 
+    max-width: 1200px; 
+    margin: auto;
+}
+
+.left-panel {
+    background: #121212; 
+    border: 1px solid #333; 
+    padding: 20px; 
+    border-radius: 15px;
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+    color: #fff;
+}
+
+.left-panel h3 {
+    color: #FFD700; 
+    margin-bottom: 12px; 
+    font-size: 18px;
+}
+
+.left-panel p {
+    color: #aaa; 
+    font-size: 13px; 
+    margin: 6px 0;
+}
+
+.left-panel .loc {
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    color: #fff; 
+    font-size: 14px;
+}
+
+.left-panel .dot-green {
+    color: #00FF00;
+}
+
+.left-panel .dot-red {
+    color: #FF0000;
+}
+
+.driver-preview {
+    background: #1a1a1a;
+    border: 1px dashed #FFD700;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.driver-preview h6 {
+    color: #FFD700; 
+    font-size: 13px; 
+    margin-bottom: 5px;
+}
+
+.driver-preview p {
+    color: #aaa; 
+    font-size: 11px; 
+    margin: 0;
+}
+
+.right-panel {
+    display: flex; 
+    flex-direction: column; 
+    gap: 18px;
+}
+
+.cab-option {
+    background: #121212; 
+    border: 1px solid #333; 
+    padding: 18px; 
+    border-radius: 15px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    transition: .3s;
+    color: #fff;
+}
+
+.cab-option:hover {
+    border-color: #FFD700; 
+    box-shadow: 0 0 15px rgba(255,215,0,0.2);
+    transform: translateY(-2px);
+}
+
+.cab-left {
+    display: flex; 
+    align-items: center; 
+    gap: 15px;
+}
+
+.cab-left img {
+    width: 80px; 
+    height: 50px; 
+    object-fit: contain;
+}
+
+.cab-left h4 {
+    color: #FFD700; 
+    margin: 0; 
+    font-size: 16px;
+}
+
+.cab-left p {
+    color: #aaa; 
+    font-size: 12px; 
+    margin: 4px 0 0 0;
+}
+
+.cab-price {
+    text-align: right;
+}
+
+.cab-price h3 {
+    color: #FFD700; 
+    font-size: 22px; 
+    margin: 0 0 8px 0;
+}
+
+.btn-book {
+    background: linear-gradient(90deg, #FF0000, #FFD700); 
+    color: #000; 
+    padding: 8px 16px; 
+    border-radius: 8px; 
+    font-weight: 700; 
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.btn-book:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255,215,0,0.5);
+}
+
+.btn-back {
+    color: #FFD700; 
+    text-decoration: none; 
+    display: inline-block; 
+    margin-bottom: 12px; 
+    font-size: 14px;
+}
+
+/* NEW INFO SECTION STYLE */
+.info-section {
+    background: #121212;
+    border: 1px solid #2a2a2a;
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 40px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.info-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    color: #FFD700;
+    margin-bottom: 30px;
+}
+.info-section h3 {
+    color: #FFD700;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 25px 0 12px 0;
+    border-left: 4px solid #FF0000;
+    padding-left: 12px;
+}
+.info-section h4 {
+    color: #FFD700;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 15px 0 8px 0;
+}
+.info-section p {
+    color: #aaa;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+.highlight {
+    color: #FFD700;
+    font-weight: 700;
+}
+.contact-box {
+    background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+    border: 2px solid #FFD700;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 15px 0;
+}
+.contact-box .number {
+    color: #FFD700;
+    font-size: 18px;
+    font-weight: 800;
+}
+.info-list {
+    list-style: none;
+    padding-left: 0;
+}
+.info-list li {
+    color: #ccc;
+    padding: 8px 0;
+    border-bottom: 1px dashed #333;
+}
+.info-list li i {
+    color: #FF0000;
+    margin-right: 10px;
+}
+.testimonial {
+    background: #1a1a1a;
+    border-left: 4px solid #FFD700;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+.testimonial p {
+    font-style: italic;
+    color: #ccc;
+}
+.testimonial .author {
+    color: #FFD700;
+    font-weight: 700;
+    text-align: right;
+    margin-top: 8px;
+}
+.routes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+.route-item {
+    background: #1a1a1a;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    color: #FFD700;
+    font-weight: 600;
+}
+</style>
+
+<div class="container-2col">
+    <!-- LEFT SIDE -->
+    <div class="left-panel">
+        <a href="{% url 'cab_search' %}" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Back</a>
+        <h3><i class="fa-solid fa-route"></i> Review Booking</h3>
+        <p>Local | {{ distance }} km</p>
+        <hr style="border-color:#333;">
+        <p class="loc"><i class="fa-solid fa-circle-dot dot-green"></i> Pickup: {{ from_loc }}</p>
+        <p class="loc"><i class="fa-solid fa-location-dot dot-red"></i> Drop: {{ to_loc }}</p>
+        <p><i class="fa-solid fa-calendar"></i> {{ pickup_time }}</p>
+
+        <!-- DRIVER DETAILS BOX -->
+        <div class="driver-preview">
+            <h6><i class="fa-solid fa-user-tie"></i> Driver Will Be Assigned</h6>
+            <p>Driver Name, Phone & Car No. will be shown in 'My Orders' after booking</p>
+        </div>
+    </div>
+    
+    <!-- RIGHT SIDE -->
+    <div class="right-panel">
+        <!-- OPTION 1 -->
+        <div class="cab-option">
+            <div class="cab-left">
+                <img src="{% static 'images/images (45).jpg' %}" alt="car">
+                <div>
+                    <h4>Book Any - 4 seats</h4>
+                    <p>{{ distance }} km included. After that ₹21/km</p>
+                </div>
+            </div>
+            <div class="cab-price">
+                <h3>₹{{ base_fare }}-{{ base_fare|add:40 }}</h3>
+                <a href="{% url 'cab_booking' %}?from={{ from_loc }}&to={{ to_loc }}&time={{ pickup_time }}&car=BookAny" class="btn-book">Book a ride</a>
+            </div>
+        </div>
+        
+        <!-- OPTION 2 -->
+        <div class="cab-option">
+            <div class="cab-left">
+                <img src="{% static 'images/images (46).jpg' %}" alt="sedan">
+                <div>
+                    <h4>Sedan - 4 seats</h4>
+                    <p>{{ distance }} km included. After that ₹22/km</p>
+                </div>
+            </div>
+            <div class="cab-price">
+                <h3>₹795</h3>
+                <a href="{% url 'cab_booking' %}?from={{ from_loc }}&to={{ to_loc }}&time={{ pickup_time }}&car=Sedan" class="btn-book">Book a ride</a>
+            </div>
+        </div>
+        
+        <!-- OPTION 3 -->
+        <div class="cab-option">
+            <div class="cab-left">
+                <img src="{% static 'images/images (48).jpg' %}" alt="suv">
+                <div>
+                    <h4>SUV - 6 seats</h4>
+                    <p>{{ distance }} km included. After that ₹30/km</p>
+                </div>
+            </div>
+            <div class="cab-price">
+                <h3>₹1150</h3>
+                <a href="{% url 'cab_booking' %}?from={{ from_loc }}&to={{ to_loc }}&time={{ pickup_time }}&car=SUV" class="btn-book">Book a ride</a>
+            </div>
+        </div>
+        
+        <!-- OPTION 4 -->
+        <div class="cab-option">
+            <div class="cab-left">
+                <img src="{% static 'images/images (47).jpg' %}" alt="suv">
+                <div>
+                    <h4>Mahindra XUV 7XO - 5 seats</h4>
+                    <p>{{ distance }} km included. After that ₹30/km</p>
+                </div>
+            </div>
+            <div class="cab-price">
+                <h3>₹2350</h3>
+                <a href="{% url 'cab_booking' %}?from={{ from_loc }}&to={{ to_loc }}&time={{ pickup_time }}&car=SUV" class="btn-book">Book a ride</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NEW CONTENT ADDED BELOW -->
+<div class="info-section">
+    <h2 class="info-title"><i class="fa-solid fa-taxi"></i> Best cab service in Palladam - QuickRide Call Taxi</h2>
+
+    <h3><i class="fa-solid fa-star"></i> Best Palladam Cab Services in 2026</h3>
+    <h4><i class="fa-solid fa-phone"></i> QuickRide Call Taxi Palladam Number</h4>
+    <div class="contact-box">
+        <p><i class="fa-solid fa-phone"></i> <strong>Call Now:</strong> <span class="number">0425 28889999</span></p>
+        <p><i class="fa-solid fa-globe"></i> <strong>Book Online:</strong> <span class="highlight">quickridepalladam.in</span></p>
+    </div>
+    <p>No app? No problem. Just give a call to QuickRide Palladam Cab service. But if you ride frequently, download the QuickRide app for quicker bookings, saved addresses, and access to ride history.</p>
+
+    <h3><i class="fa-solid fa-clock"></i> QuickRide Call Taxi in Palladam – Book a Cab Anytime</h3>
+    <p>Getting a call taxi in Palladam shouldn't be a hassle. With QuickRide cab services in Palladam, you can book a ride whenever you need - early mornings, late nights, weekdays, or weekends.</p>
+    <p>Whether it's a quick trip to the office, a drop to the airport, or a long-distance ride out of the city, we're here when you need us. Booking here is simple. Just enter your pickup and drop points, verify your number, choose the vehicle you want, and confirm. You'll get the driver details instantly, and your ride will reach you on time.</p>
+    <p><strong class="highlight">About Palladam:</strong> Visit nearby areas like Tirupur, Coimbatore, and Udumalpet. We serve Palladam, Udumalpet Road, and all major areas across the city.</p>
+
+    <h3><i class="fa-solid fa-indian-rupee-sign"></i> Cheapest Cab Service in Palladam</h3>
+    <p>We provide the cheapest cab service in Palladam with different ride options based on what you're looking for.</p>
+    <ul class="info-list">
+        <li><i class="fa-solid fa-check-circle"></i> <strong>For regular city travel:</strong> hatchbacks, sedans, and autos</li>
+        <li><i class="fa-solid fa-check-circle"></i> <strong>For airport transfers:</strong> 24/7 pickup and drop</li>
+        <li><i class="fa-solid fa-check-circle"></i> <strong>For outstation trips:</strong> one-way or round trip to nearby cities</li>
+        <li><i class="fa-solid fa-check-circle"></i> <strong>For short-time use:</strong> hourly rentals for errands, meetings, or day plans</li>
+        <li><i class="fa-solid fa-check-circle"></i> <strong>For group travel:</strong> tempo vans, minibuses, and full-size buses</li>
+        <li><i class="fa-solid fa-check-circle"></i> <strong>For premium rides:</strong> luxury and business-class vehicles</li>
+    </ul>
+
+    <h3><i class="fa-solid fa-users"></i> Why People Use QuickRide Cab Services in Palladam</h3>
+    <p>You can check the call taxi fare before booking. You'll know which driver is coming, and we stay available in case you need help during the ride. We don't make big claims, we just try to get you where you need to go, without delay.</p>
+
+    <h3><i class="fa-solid fa-comments"></i> What Our Customers Say About Cab Services in Palladam</h3>
+    <div class="testimonial">
+        <p>"Excellent service! Driver was on time and very polite. Best way to travel in Palladam."</p>
+        <div class="author">– Rajesh K.</div>
+    </div>
+    <div class="testimonial">
+        <p>"Used their airport rental. Driver was waiting at the terminal. Very professional."</p>
+        <div class="author">– Anita R.</div>
+    </div>
+
+    <h3><i class="fa-solid fa-route"></i> Popular Routes from Palladam</h3>
+    <div class="routes-grid">
+        <div class="route-item"><i class="fa-solid fa-location-arrow"></i> Cabs from Palladam to TIRUPUR</div>
+        <div class="route-item"><i class="fa-solid fa-location-arrow"></i> Cabs from Palladam to COIMBATORE</div>
+        <div class="route-item"><i class="fa-solid fa-location-arrow"></i> Cabs from Palladam to UDUMALPET</div>
+        <div class="route-item"><i class="fa-solid fa-location-arrow"></i> Cabs from Palladam to DINDIGUL</div>
+        <div class="route-item"><i class="fa-solid fa-location-arrow"></i> Cabs from Palladam to MADURAI</div>
+    </div>
+
+    <h3><i class="fa-solid fa-gears"></i> Cab Booking In Palladam – How It Works</h3>
+    <p>Booking with QuickRide Palladam Cab service is simple:</p>
+    <ul class="info-list">
+        <li><i class="fa-solid fa-1"></i> Enter pickup and drop location</li>
+        <li><i class="fa-solid fa-2"></i> Choose your vehicle type</li>
+        <li><i class="fa-solid fa-3"></i> Verify your mobile number</li>
+        <li><i class="fa-solid fa-4"></i> Confirm booking and get driver details</li>
+    </ul>
+</div>
+
+{% endblock %}

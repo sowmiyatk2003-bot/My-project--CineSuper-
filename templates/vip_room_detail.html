@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+body {
+    background: #0a0a0a;
+    color: #e0e0e0;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.gallery img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px; /* konjam kuraichen */
+    border: 1px solid #222; /* Gold border remove */
+    transition: .2s;
+}
+
+.gallery img:hover {
+    border-color: #333;
+    transform: none; /* zoom remove */
+}
+
+.gallery-main {
+    grid-row: span 2;
+    height: 508px !important; /* 250*2 + 8px gap */
+}
+
+.facility-box {
+    background: #121212;
+    border: 1px solid #2a2a2a; /* border light */
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    color: #aaa;
+}
+.facility-box i { font-size: 22px; margin-bottom: 5px; }
+
+.reserve-box {
+    background: #121212;
+    border: 1px solid #2a2a2a; /* Gold border remove */
+    border-radius: 10px;
+    padding: 20px;
+    position: sticky;
+    top: 90px;
+}
+
+.reserve-box h3 {
+    color: #E50914; /* BMS Red */
+    font-weight: 800;
+}
+
+.form-control {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    background: #1a1a1a;
+    border-color: #E50914; /* Gold remove, Red */
+    color: #fff;
+    box-shadow: none; /* glow remove */
+}
+
+.btn-reserve {
+    background: #E50914; /* Gradient remove */
+    color: #fff;
+    width: 100%;
+    padding: 14px;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+}
+.btn-reserve:hover {
+    background: #f84464;
+    transform: none; /* scale remove */
+    box-shadow: none; /* glow remove */
+}
+
+.section-title {
+    color: #fff; /* Gold remove */
+    font-weight: 700;
+    border-left: 3px solid #E50914; /* BMS Red line */
+    padding-left: 12px;
+    margin: 30px 0 15px 0;
+}
+</style>
+
+<div class="container py-4">
+    <h2 class="fw-bold">{{ room.name }}</h2>
+    <p class="text-secondary">
+        <i class="fa-solid fa-location-dot"></i> {{ room.location }} | 
+       <span style="color:#FFD700;"> <!-- Star mattum gold -->
+       {% for i in "12345" %}<i class="fa-solid fa-star"></i>{% endfor %}
+       </span> {{ room.rating }} ({{ room.total_reviews }} reviews)
+    </p>
+
+   <div class="gallery">
+    {% if room.image1 %}<img src="{{ room.image1.url }}" class="gallery-main">{% endif %}
+    {% if room.image2 %}<img src="{{ room.image2.url }}">{% else %}<img src="https://via.placeholder.com/400x250/121212/555">{% endif %}
+    {% if room.image3 %}<img src="{{ room.image3.url }}">{% else %}<img src="https://via.placeholder.com/400x250/121212/555">{% endif %}
+    {% if room.image4 %}<img src="{{ room.image4.url }}">{% else %}<img src="https://via.placeholder.com/400x250/121212/555">{% endif %}
+</div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <h4 class="section-title">Property Highlights</h4>
+            <div class="row mb-4">
+                {% if room.has_parking %}<div class="col-md-4 mb-2"><div class="facility-box"><i class="fa-solid fa-square-parking"></i><br>Free Parking</div></div>{% endif %}
+                {% if room.has_wifi %}<div class="col-md-4 mb-2"><div class="facility-box"><i class="fa-solid fa-wifi"></i><br>Free WiFi</div></div>{% endif %}
+                {% if room.has_ac %}<div class="col-md-4 mb-2"><div class="facility-box"><i class="fa-solid fa-snowflake"></i><br>Air Conditioning</div></div>{% endif %}
+            </div>
+
+            <h4 class="section-title">About This Room</h4>
+            <p class="text-light">{{ room.description }}</p>
+            <p><i class="fa-solid fa-users"></i> Capacity: {{ room.capacity }} Persons</p>
+            
+            <h4 class="section-title">Check Availability</h4>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-4 mb-3"><label class="form-label">Date</label><input type="date" name="booking_date" class="form-control" min="{{ today|date:'Y-m-d' }}" required></div>
+                    <div class="col-md-4 mb-3"><label class="form-label">Time</label><input type="time" name="booking_time" class="form-control" required></div>
+                    <div class="col-md-4 mb-3"><label class="form-label">Hours</label><input type="number" name="hours" id="hours" class="form-control" min="1" value="1" required></div>
+                </div>
+                <div class="mb-3"><label class="form-label">Persons</label><input type="number" name="persons" class="form-control" min="1" max="{{ room.capacity }}" value="1" required></div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="reserve-box">
+                <p class="text-secondary">Price per Hour</p>
+                <h3>₹{{ room.price_per_hour }} <small style="font-size:16px;color:#aaa;">/hour</small></h3>
+                <hr style="border-color:#2a2a2a;">
+                <h5>Total: <span id="totalPrice" style="color:#E50914;">₹{{ room.price_per_hour }}</span></h5>
+                <button type="submit" class="btn-reserve mt-3"><i class="fa-solid fa-ticket"></i> Reserve Now</button>
+                <p class="text-center mt-2"><small class="text-secondary">Free Cancellation</small></p>
+            </div>
+        </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// Total price auto calculate
+document.getElementById('hours').addEventListener('input', function(){
+    let price = {{ room.price_per_hour }};
+    let hours = this.value;
+    document.getElementById('totalPrice').innerText = '₹' + (price * hours);
+});
+</script>
+{% endblock %}

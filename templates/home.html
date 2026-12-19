@@ -1,0 +1,792 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+.hero-slide {
+    position: relative;
+    height: 650px;
+    overflow: hidden;
+}
+.hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.5);
+}
+.hero-content {
+    position: absolute;
+    bottom: 100px;
+    left: 80px;
+    color: #fff;
+    max-width: 650px;
+    z-index: 2;
+}
+.hero-title {
+    font-size: 70px;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+}
+.hero-meta {
+    font-size: 16px;
+    color: #ccc;
+    margin-bottom: 15px;
+}
+.hero-meta i { 
+    color: #FFD700; 
+    margin-right: 5px; 
+}
+.hero-btn {
+    background: #FFD700;
+    color: #000;
+    font-weight: 800;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-right: 12px;
+    display: inline-block;
+    transition: .3s;
+}
+.hero-btn:hover { 
+    transform: scale(1.05); 
+    color: #000; 
+}
+.hero-btn-outline {
+    border: 2px solid #FFD700;
+    color: #FFD700;
+    background: transparent;
+    padding: 12px 26px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-right: 12px;
+    transition: .3s;
+}
+.hero-btn-outline:hover { 
+    background: #FFD700; 
+    color: #000; 
+
+}
+.hero-right-info {
+    position: absolute;
+    bottom: 100px;
+    right: 80px;
+    color: #ccc;
+    text-align: right;
+    font-size: 14px;
+    max-width: 300px;
+}
+
+.section-title {
+    color: #FFD700;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 30px;
+    border-left: 4px solid #FF0000;
+    padding-left: 15px;
+}
+.stars { 
+    color: #FFD700; 
+}
+
+
+/* 1. HERO BANNER WITH IMAGE + TEXT OVERLAY */
+.interview-hero {
+    position: relative;
+    height: 550px;
+    background: url('{% static "images/watch.jpg" %}') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    
+}
+.interview-hero::before { /* Dark overlay */
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.6);
+}
+.interview-content {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+}
+.interview-content h1 {
+    font-size: 55px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 25px;
+}
+.btn-discover {
+    background: #FF6B00; /* Orange */
+    color: #fff;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    display: inline-block;
+    transition: .3s;
+}
+.btn-discover:hover {
+    background: #e55f00;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* 2. STATS BAR - WHITE BOX OVERLAP */
+.stats-section {
+    margin-top: -80px; /* Idhu dhan image mela thookum */
+    position: relative;
+    z-index: 10;
+    padding: 0 5%;
+}
+.stats-box {
+    background: #fff;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    border-radius: 5px;
+    padding: 40px 20px;
+}
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0 15px;
+}
+.stat-item i {
+    font-size: 45px;
+    color: #FF6B00; /* Orange Icon */
+    background: #FFF5F0;
+    padding: 15px;
+    border-radius: 5px;
+}
+.stat-text h2 {
+    font-size: 42px;
+    font-weight: 800;
+    color: #000;
+    margin: 0;
+    line-height: 1;
+}
+.stat-text p {
+    color: #666;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+}
+.orange-line {
+    border-bottom: 3px solid #FF6B00;
+    margin-top: 40px;
+    margin-bottom: 60px;
+}
+
+
+
+/* ===== COMING SOON SECTION - BOOKMYSHOW RED STYLE ===== */
+.coming-soon-section {
+    padding: 60px 0;
+    background: #fff;
+}
+.section-subtitle {
+    text-align: center;
+    color:black;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+.section-title {
+    text-align: left;
+    font-size: 28px;
+    font-weight: 800;
+    color: #000;
+    margin-bottom: 30px;
+    border-left: 4px solid #F84464; /* BMS Red line */
+    padding-left: 15px;
+}
+
+.coming-soon-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 6 card side by side */
+    gap: 20px;
+}
+
+.bms-movie-card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    
+    transition: all 0.3s ease, box-shadow 0.3s ease;
+    
+}
+.bms-movie-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(248,68,100,0.3); /* Red shadow */
+}
+.bms-movie-card-img {
+    position: relative;
+    overflow: hidden;
+}
+.bms-movie-card-img img {
+    width: 100%;
+    height: 250px; /* 500px irundhadhu, 250 ku kurachen */
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+.bms-movie-card:hover .bms-movie-card-img img {
+    transform: scale(1.08);
+}
+.bms-movie-card-body {
+    padding: 12px;
+    background: #fff;
+}
+.bms-movie-card-body h5 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #000;
+    margin: 0 0 5px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.bms-movie-tags {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 12px;
+}
+.bms-book-btn {
+    background: #F84464; /* BMS Red */
+    color: #fff;
+    border: none;
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 12px;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    transition: 0.3s;
+}
+.bms-book-btn:hover {
+    background: #e63e5a; /* Dark Red */
+    color: #fff;
+}
+
+/* Mobile responsive */
+@media (max-width: 1200px) { 
+    .coming-soon-grid { 
+        grid-template-columns: repeat(4, 1fr); 
+    } 
+}
+@media (max-width: 768px) { 
+    .coming-soon-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+    } 
+}
+
+/* 3. TESTIMONIAL */
+.testimonial-section { 
+    background: #0a0a0a; 
+    padding: 80px 0; 
+}
+.testimonial-box { 
+    background: #121212; 
+    padding: 30px; 
+    border-radius: 10px; 
+    border-left: 4px solid #FFD700; 
+}
+.quote-icon { 
+    background: #FFD700;
+    color: #000; 
+    width: 40px; 
+    height: 40px; 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    margin-bottom: 15px; 
+}
+.customer-info { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px;
+}
+.customer-info img { 
+    width: 50px; 
+    height: 50px; 
+    border-radius: 50%; 
+}
+.customer-info h5 { 
+    margin: 0; 
+    font-weight: 700; 
+    color: #FFD700; 
+}
+.customer-info span { 
+    color: #FF6B00; 
+    font-size: 14px; 
+}
+.circle-images { 
+    position: relative; 
+    height: 400px; 
+}
+.circle-images img { 
+    position: absolute; 
+    border-radius: 50%; 
+    border: 5px solid #FFD700; 
+    box-shadow: 0 5px 20px rgba(255,215,0,0.3); 
+}
+.circle1 { 
+    width: 250px; 
+    height: 250px; 
+    bottom: 0; 
+    left: 50px; 
+}
+.circle2 { 
+    width: 150px; 
+    height: 150px; 
+    top: 20px; 
+    right: 80px; 
+}
+.circle3 { 
+    width: 100px; 
+    height: 100px; 
+    top: 100px; 
+    left: 0; 
+}
+.circle4 { 
+    width: 80px; 
+    height: 80px; 
+    bottom: 50px; 
+    right: 0; 
+
+}
+
+
+#mainCarousel {
+    margin-bottom: 60px; /* Carousel kizha 60px space */
+}
+
+/* WATCH LIVE INTERVIEW SECTION KU MELA GAP */
+.interview-section {
+    padding-top: 80px;  /* Mela 80px space */
+    padding-bottom: 100px;
+    background: #000;
+}
+.card {
+    transition: all 0.4s ease;
+    overflow: hidden;
+    border-radius: 12px;
+    height: 450px;
+}
+
+.card img {
+    transition: transform 0.4s ease;
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+    
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(255, 0, 0, 0.4);
+    border-color: #FF0000 !important;
+}
+
+.card:hover img {
+    transform: scale(1.08);
+}
+
+.card:hover .card-body h5 {
+    color: #FF3B3B !important;
+}
+
+.card .btn {
+    transition: all 0.3s ease;
+}
+
+.card:hover .btn {
+    background: #FFD700 !important;
+    color: #000 !important;
+}
+
+.bms-card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+.bms-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(248,68,100,0.3);
+}
+.bms-card-img {
+    position: relative;
+}
+.bms-card-img img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+.bms-rating {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    background: rgba(0,0,0,0.8);
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+}
+.bms-rating i { 
+    color: #FFD700; 
+    margin-right: 3px; 
+}
+.bms-card-body { 
+    padding: 12px; 
+    background: #fff; 
+}
+.bms-card-body h5 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #000;
+    margin: 0 0 5px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.bms-tags {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 12px;
+}
+.bms-book-btn {
+    background: #f84464;
+    color: #fff;
+    border: none;
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    transition: 0.3s;
+}
+.bms-book-btn:hover {
+    background: #e63e5a;
+    color: #fff;
+}
+.section-title {
+    color: #000;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 30px;
+    border-left: 4px solid #f84464;
+    padding-left: 15px;
+}
+/* ===== CAROUSEL BUTTONS - RED THEME ===== */
+
+/* Main Book Ticket Button - RED */
+.carousel-caption .btn-book {
+    background: #E50914 !important; /* RED */
+    color: #fff !important;
+    border: none !important;
+}
+.carousel-caption .btn-book:hover {
+    background: #f84464 !important;
+    transform: scale(1.05);
+}
+.carousel-caption .btn-book i {
+    color: #fff !important; /* ticket icon white */
+}
+
+/* Review + More Buttons - WHITE OUTLINE */
+.carousel-caption .btn-outline {
+    background: transparent !important;
+    color: #fff !important; /* WHITE TEXT */
+    border: 2px solid #fff !important; /* WHITE BORDER */
+}
+.carousel-caption .btn-outline:hover {
+    background: #fff !important;
+    color: #E50914 !important; /* RED TEXT ON HOVER */
+}
+.carousel-caption .btn-outline i {
+    color: #fff !important; /* star, info icon white */
+}
+.carousel-caption .btn-outline:hover i {
+    color: #E50914 !important; /* RED ICON ON HOVER */
+}
+
+/* CAROUSEL META ICONS - Yellow to White/Red */
+.carousel-caption .fa-tag,
+.carousel-caption .fa-calendar,
+.carousel-caption .fa-clock {
+    color: #fff !important; /* WHITE */
+}
+.carousel-caption .fa-star {
+    color: #E50914 !important; /* RED STARS */
+}
+.carousel-caption .badge {
+    background: #E50914 !important; /* RED BADGE */
+    color: #fff !important;
+    border: none !important;
+}
+
+/* DIRECTOR TEXT - Yellow to Red */
+.carousel-caption .text-warning {
+    color: #E50914 !important; /* RED */
+}
+
+</style>
+
+<!-- DYNAMIC CAROUSEL -->
+<div id="mainCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+    <div class="carousel-inner">
+
+        {% for movie in featured_movies %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+
+            <div class="hero-slide">
+
+                <!-- Banner -->
+                <img src="{{ movie.banner.url }}" alt="{{ movie.title }}">
+
+                <!-- LEFT CONTENT -->
+                <div class="hero-content">
+
+                    <h1 class="hero-title">{{ movie.title }}</h1>
+
+                    <p class="hero-meta">
+                        <i class="fa-solid fa-tags"></i> {{ movie.genre }}
+
+                        <span style="margin:0 10px;">|</span>
+
+                        <i class="fa-solid fa-calendar"></i>
+                        {{ movie.release_date|date:"Y" }}
+
+                        <span style="margin:0 10px;">|</span>
+
+                        <i class="fa-solid fa-clock"></i>
+                        {{ movie.duration }}
+                    </p>
+
+                    <div style="margin:15px 0;">
+
+                        <span class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </span>
+
+                        <span style="margin-left:10px;border:1px solid #fff;padding:2px 8px;border-radius:4px;font-size:12px;">
+                            {{ movie.rating_text }}
+                        </span>
+                    </div>
+
+                    <!-- BUTTONS -->
+
+                    <a href="{% url 'movie_details' movie.id %}" class="hero-btn">
+                        <i class="fa-solid fa-ticket"></i>
+                        Book Tickets
+                    </a>
+
+                    <a href="{% url 'movie_review' movie.id %}" class="hero-btn-outline">
+                        <i class="fa-solid fa-star"></i>
+                        Review
+                    </a>
+
+                    <a href="{% url 'movie_details' movie.id %}" class="hero-btn-outline">
+                        <i class="fa-solid fa-circle-info"></i>
+                        More
+                    </a>
+
+                </div>
+
+                <!-- RIGHT SIDE -->
+
+                <div class="hero-right-info">
+
+                    <p>
+                        <span style="color:#FFD700;">Director:</span>
+
+                        {{ movie.director }}
+                    </p>
+
+                    <p>{{ movie.description|truncatewords:25 }}</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+  <!-- LEFT RIGHT ARROWS -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+
+  <!-- DOTS -->
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="3"></button>
+    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="4"></button>
+  </div>
+</div>
+
+
+
+
+<!-- 1. WATCH LIVE INTERVIEW SECTION -->
+<section class="interview-hero">
+    <div class="interview-content">
+        <h1>Watch Live Interview with<br>Movie Producer</h1>
+        <a href="#" class="btn-discover">Discover More</a>
+    </div>
+</section>
+
+<!-- 2. STATS SECTION -->
+<section class="stats-section">
+    <div class="container-fluid">
+        <div class="stats-box">
+            <div class="row">
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <i class="fa-solid fa-trophy"></i>
+                        <div class="stat-text">
+                            <h2>24</h2>
+                            <p>Awards Won</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <i class="fa-solid fa-video"></i>
+                        <div class="stat-text">
+                            <h2>860</h2>
+                            <p>Films Produce</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <div class="stat-text">
+                            <h2>31</h2>
+                            <p>Pro Directors</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <i class="fa-solid fa-ticket"></i>
+                        <div class="stat-text">
+                            <h2>920</h2>
+                            <p>Tickets Sold</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="orange-line"></div>
+    </div>
+</section>
+
+<!-- 1. NOW SHOWING - 5 MOVIES GRID -->
+<section style="padding: 60px 0; background: #f5f5f5;">
+    <div class="container" style="max-width: 1300px;">
+        <h2 style="font-size: 28px; font-weight: 800; color: #000; margin-bottom: 30px; border-left: 4px solid #F84464; padding-left: 15px;">
+            <i class="fa-solid fa-film"></i> Now Showing
+        </h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px;"> <!-- 5 columns -->
+            {% for movie in now_showing %}
+            <div style="background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); transition: 0.3s;">
+                <img src="{{ movie.poster.url }}" alt="{{ movie.title }}" style="width: 100%; height: 280px; object-fit: cover;">
+                <div style="padding: 12px;">
+                    <h5 style="font-size: 14px; font-weight: 700; color: #000; margin: 0 0 5px 0;">{{ movie.title }}</h5>
+                    <p style="font-size: 12px; color: #666; margin-bottom: 12px;">{{ movie.genre }} • {{ movie.language }}</p>
+                    <a href="{% url 'movie_details' movie.id %}" style="background: #F84464; color: #fff; width: 100%; padding: 8px; border-radius: 6px; font-weight: 700; font-size: 12px; text-decoration: none; display: block; text-align: center;">
+                        <i class="fa-solid fa-ticket"></i> Book
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- 2. COMING SOON - 6 MOVIES GRID -->
+<section class="coming-soon-section">
+    <div class="container" style="max-width: 1300px;">
+        <p class="section-subtitle">New Upcoming Movies</p>
+        <h2 class="section-title">
+            Movies Coming Soon
+        </h2>
+        
+        <div class="coming-soon-grid"> <!-- 4 columns -->
+            {% for movie in coming_soon %}
+            <div class="bms-movie-card"> <!-- class add panniten -->
+                <div class="bms-movie-card-img"> <!-- img ku wrapper -->
+                    <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+                </div>
+                <div class="bms-movie-card-body"> <!-- body ku class -->
+                    <h5>{{ movie.title }}</h5>
+                    <p class="bms-movie-tags">{{ movie.genre }} • {{ movie.language }}</p>
+                    <a href="{% url 'movie_details' movie.id %}" class="bms-book-btn"> <!-- button class -->
+                        <i class="fa-solid fa-ticket"></i> Book
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+<!-- 3. TESTIMONIALS / ABOUT US -->
+<section class="testimonial-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="section-subtitle"><i class="fa-solid fa-comments"></i> Our Feedbacks</p>
+                <h2 class="section-title" style="border:none; padding:0; color: white;">What They're<br>Talking About us?</h2>
+                <p style="color:#aaa;">Every man must decide whether he will walk in the light of creative altruism or in the darkness of destructive selfishness.</p>
+                
+                <div class="testimonial-box">
+                    <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <div class="customer-info">
+                        <img src="{% static 'images/big5.jpg' %}">
+                        <div><h5>LOREM PORTA</h5><span>CUSTOMER</span></div>
+                    </div>
+                    <p class="mt-3" style="color:#ccc;">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="circle-images">
+                    <img src="{% static 'images/big1.jpg' %}" class="circle1">
+                    <img src="{% static 'images/big2.jpg' %}" class="circle2">
+                    <img src="{% static 'images/big3.jpg' %}" class="circle3">
+                    <img src="{% static 'images/big4.jpg' %}" class="circle4">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

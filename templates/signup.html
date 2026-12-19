@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+.signup-wrapper {
+    max-width: 550px;
+    margin: 60px auto;
+    background: linear-gradient(180deg, #121212 0%, #0a0a0a 100%);
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    padding: 40px 35px;
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.1);
+}
+.signup-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    color: #FFD700;
+    margin-bottom: 8px;
+}
+.signup-title i {
+    margin-right: 10px;
+    color: #FF0000;
+}
+.signup-subtitle {
+    text-align: center;
+    color: #aaa;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+.form-label {
+    color: #FFD700;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+.form-label i {
+    color: #FF0000;
+    margin-right: 8px;
+}
+.form-control, .form-select {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px 15px;
+    transition: 0.3s;
+}
+.form-control:focus, .form-select:focus {
+    background: #1a1a1a;
+    border-color: #FFD700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+    color: #fff;
+}
+.form-control::placeholder {
+    color: #666;
+}
+.note-box {
+    background: #1a1a1a;
+    border-left: 4px solid #FF0000;
+    padding: 12px 15px;
+    border-radius: 8px;
+    color: #ccc;
+    font-size: 13px;
+    margin: 20px 0;
+}
+.note-box i {
+    color: #FFD700;
+    margin-right: 8px;
+}
+.btn-signup {
+    background: linear-gradient(90deg, #FF0000, #FFD700);
+    color: #000;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    width: 100%;
+    transition: 0.3s;
+}
+.btn-signup:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+}
+.login-link {
+    text-align: center;
+    margin-top: 20px;
+    color: #aaa;
+}
+.login-link a {
+    color: #FFD700;
+    font-weight: 700;
+    text-decoration: none;
+}
+.login-link a:hover {
+    text-decoration: underline;
+}
+</style>
+
+<div class="signup-wrapper">
+  <h2 class="signup-title"><i class="fa-solid fa-user-plus"></i> Create Account</h2>
+  <p class="signup-subtitle">Join us and book your favorite movies easily</p>
+  
+  <form method="POST">
+    {% csrf_token %}
+    
+    <div class="mb-3">
+      <label class="form-label"><i class="fa-solid fa-user"></i> Full Name</label>
+      <input type="text" name="name" class="form-control" placeholder="Enter your name" required>
+    </div>
+    
+    <div class="mb-3">
+      <label class="form-label"><i class="fa-solid fa-envelope"></i> Email Address</label>
+      <input type="email" name="email" class="form-control" placeholder="example@mail.com" required>
+    </div>
+    
+    <div class="mb-3">
+      <label class="form-label"><i class="fa-solid fa-phone"></i> Phone Number</label>
+      <input type="text" name="phone" class="form-control" placeholder="+91 9876543210" required>
+    </div>
+    
+    <div class="mb-3">
+      <label class="form-label"><i class="fa-solid fa-lock"></i> Password</label>
+      <input type="password" name="password" class="form-control" placeholder="Create strong password" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label"><i class="fa-solid fa-users"></i> Register As</label>
+      <select name="user_type" class="form-select" required>
+        <option value="user">🎬 User - Book Tickets</option>
+        <option value="seller">🏢 Seller - Manage Theater</option>
+      </select>
+    </div>
+
+    <div class="note-box">
+      <i class="fa-solid fa-circle-info"></i>
+      <strong>Note:</strong> Select "Seller" first, then go to admin panel to update Theater Name and Address.
+    </div>
+
+    <button type="submit" class="btn-signup">
+      <i class="fa-solid fa-rocket"></i> Create Account
+    </button>
+  </form>
+  
+  <p class="login-link">Already have account? <a href="{% url 'login_view' %}">Login Here</a></p>
+</div>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+{% endblock %}

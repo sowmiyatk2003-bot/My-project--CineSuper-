@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+.login-bg {
+    min-height: 80vh;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+.login-card {
+    background: rgba(20, 20, 20, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px 35px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+.login-logo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+.login-logo i {
+    font-size: 45px;
+    color: #FF0000;
+    margin-bottom: 10px;
+}
+.login-logo h2 {
+    font-weight: 800;
+    font-size: 28px;
+    color: #fff;
+    margin: 0;
+}
+.login-logo p {
+    color: #888;
+    font-size: 14px;
+    margin-top: 5px;
+}
+.form-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+.form-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    font-size: 16px;
+}
+.form-control {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 10px;
+    color: #fff;
+    padding: 12px 15px 12px 45px;
+    height: 50px;
+    transition: 0.3s;
+}
+.form-control:focus {
+    background: #222;
+    border-color: #FF0000;
+    box-shadow: 0 0 0 0.2rem rgba(255, 0, 0, 0.2);
+    color: #fff;
+}
+.form-control::placeholder {
+    color: #666;
+}
+.btn-login {
+    background: linear-gradient(90deg, #FF0000 0%, #f84464 100%);
+    border: none;
+    border-radius: 10px;
+    height: 50px;
+    font-weight: 700;
+    font-size: 16px;
+    transition: 0.3s;
+}
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(248, 68, 100, 0.4);
+}
+.signup-link {
+    text-align: center;
+    margin-top: 20px;
+    color: #aaa;
+    font-size: 14px;
+}
+.signup-link a {
+    color: #FF0000;
+    font-weight: 600;
+    text-decoration: none;
+}
+.signup-link a:hover {
+    text-decoration: underline;
+}
+</style>
+
+<div class="login-bg">
+    <div class="login-card">
+        
+        <!-- LOGO -->
+        <div class="login-logo">
+            <i class="fa-solid fa-clapperboard"></i>
+            <h2>Welcome Back</h2>
+            <p>Login to book your tickets</p>
+        </div>
+
+        <!-- FORM -->
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" name="email" class="form-control" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" name="password" class="form-control" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="btn btn-login w-100">
+                <i class="fa-solid fa-right-to-bracket me-2"></i>Login
+            </button>
+        </form>
+
+        <!-- SIGNUP LINK -->
+        <div class="signup-link">
+            Don't have an account? <a href="{% url 'signup' %}">Sign Up Now</a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

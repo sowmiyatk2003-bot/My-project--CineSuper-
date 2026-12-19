@@ -1,0 +1,367 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+body { 
+    background: #fff !important; 
+    color: #333 !important; 
+    margin: 0; 
+}
+
+.movie-banner { 
+    background: linear-gradient(to right, #000 30%, rgba(0,0,0,0.6) 100%), url('{{ movie.banner.url }}') center/cover;
+    padding: 40px 0; 
+    color: #fff;
+}
+
+.container { 
+    max-width: 1200px; 
+    margin: auto; 
+    padding: 0 20px; 
+}
+
+.banner-wrapper { 
+    display: flex; 
+    gap: 30px; 
+}
+
+.poster-box { 
+    width: 250px; 
+    flex-shrink: 0; 
+    position: relative; 
+}
+
+.poster-box img { 
+    width: 100%; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5); 
+}
+
+.play-btn { 
+    position: absolute; 
+    bottom: 10px; 
+    left: 10px; 
+    background: rgba(0,0,0,0.7); 
+    border: none; 
+    color: #fff; 
+    padding: 8px 15px; 
+    border-radius: 20px; 
+    cursor: pointer; 
+    font-size: 13px; 
+}
+
+.movie-info h1 { 
+    font-size: 40px; 
+    font-weight: 800; 
+    margin-bottom: 8px; 
+}
+
+.movie-info p { 
+    margin: 5px 0; 
+    color: #ccc; 
+}
+
+.rating-box { 
+    background: #1a1a1a; 
+    padding: 12px 15px; 
+    border-radius: 8px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin: 20px 0; 
+    width: fit-content; 
+    gap: 20px;
+}
+
+.btn-red { 
+    background: #f84464; 
+    color: #fff; 
+    padding: 12px 30px; 
+    border: none; 
+    border-radius: 8px; 
+    font-size: 16px; 
+    font-weight: 700; 
+    cursor: pointer; 
+    text-decoration: none; 
+    display: inline-block; 
+}
+
+.btn-grey { 
+    background: #555; 
+    color: #fff; 
+    border: none; 
+    padding: 8px 15px; 
+    border-radius: 5px; 
+    cursor: pointer; 
+}
+
+.section { 
+    padding: 30px 0; 
+    border-bottom: 1px solid #eee; 
+}
+
+.section h2 { 
+    font-size: 22px; 
+    font-weight: 700; 
+    margin-bottom: 18px; 
+    color: #222; 
+}
+
+/* CAST STYLE UPGRADE */
+.cast-scroll { 
+    display: flex; 
+    gap: 20px; 
+    overflow-x: auto; 
+    padding-bottom: 10px; 
+}
+
+.cast-scroll::-webkit-scrollbar { 
+    height: 4px; 
+}
+
+.cast-item { 
+    text-align: center; 
+    width: 90px; 
+    flex-shrink: 0; 
+}
+
+.cast-item img { 
+    width: 80px; 
+    height: 80px; 
+    border-radius: 50%; 
+    object-fit: cover; 
+    border: 2px solid #f1f1f1; 
+}
+
+.cast-item div { 
+    font-size: 12px; 
+    margin-top: 6px; 
+}
+
+/* REVIEW STYLE UPGRADE */
+.review-card { 
+    background: #f9f9f9; 
+    border: 1px solid #eee; 
+    padding: 15px; 
+    border-radius: 8px; 
+    margin-bottom: 15px; 
+}
+
+.review-card b { 
+    color: #222; 
+}
+
+.review-card .star { 
+    color: #f84464; 
+    font-weight: 600; 
+}
+
+/* SHOWTIME STYLE UPGRADE - LINE BY LINE */
+.date-row { 
+    display: flex; 
+    gap: 15px; 
+    padding-bottom: 20px; 
+    overflow-x: auto; 
+}
+
+.date-box { 
+    text-align: center; 
+    padding: 10px 15px; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    text-decoration: none; 
+    color: #333; 
+    border: 1px solid #ddd; 
+    transition: 0.2s; 
+    min-width: 60px; 
+}
+
+.date-box.active { 
+    background: #f84464; 
+    color: #fff; 
+    border-color: #f84464; 
+}
+
+.theatres-grid { 
+    display: block; 
+    margin-top: 20px; 
+}
+
+.theatre-block { 
+    padding: 15px 0; 
+    border-bottom: 1px solid #f0f0f0; 
+}
+
+.theatre-name { 
+    font-size: 16px; 
+    font-weight: 700; 
+    margin-bottom: 12px; 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    color: #222; 
+}
+
+.show-times { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 12px; 
+}
+
+.show-btn { 
+    border: 1px solid #ddd; 
+    color: #333; 
+    padding: 8px 16px; 
+    border-radius: 4px; 
+    text-decoration: none; 
+    display: inline-block; 
+    font-size: 13px; 
+    font-weight: 500; 
+    min-width: 90px; 
+    text-align: center; 
+}
+
+.show-btn:hover { 
+    border-color: #f84464; 
+    color: #f84464; 
+}
+
+.trailer-popup { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0,0,0,0.9); 
+    display: none; 
+    align-items: center; 
+    justify-content: center; 
+    z-index: 9999; 
+}
+</style>
+<div class="movie-banner">
+    <div class="container">
+        <div class="banner-wrapper">
+            <div class="poster-box">
+                <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+                {% if movie.trailer_url %}
+                <button class="play-btn" onclick="openTrailer('{{ movie.trailer_url }}')"><i class="fa-solid fa-play"></i> Trailer</button>
+                {% endif %}
+            </div>
+            <div class="movie-info">
+                <h1>{{ movie.title }}</h1>
+                <p><i class="fa-solid fa-star" style="color:#f84464;"></i> {{ movie.certification }} | {{ movie.language }} | {{ movie.duration }} | {{ movie.release_date|date:"d M, Y" }}</p>
+                <p>{{ movie.genre }}</p>
+                <div class="rating-box">
+                    <span><i class="fa-solid fa-star" style="color:#f84464;"></i> 8.9/10 (94.3K Votes)</span>
+                    <button class="btn-grey" onclick="document.getElementById('reviewModal').style.display='flex'">Rate now</button>
+                </div>
+                <button class="btn-red" onclick="scrollToShows()">Book tickets</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- REVIEW POPUP -->
+<div id="reviewModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; align-items:center; justify-content:center;">
+    <form method="POST" action="{% url 'add_review' movie.id %}" style="background:#fff; padding:25px; border-radius:10px; width:90%; max-width:450px;">
+        {% csrf_token %}
+        <h3 class="text-dark">Rate {{ movie.title }}</h3>
+        <label class="text-dark">Rating 1-10</label>
+        <input type="number" name="rating" min="1" max="10" required style="width:100%; padding:10px; margin:10px 0; border:1px solid #ddd; border-radius:5px;">
+        <label class="text-dark">Your Review</label>
+        <textarea name="text" rows="4" required style="width:100%; padding:10px; margin:10px 0; border:1px solid #ddd; border-radius:5px;"></textarea>
+        <div style="display:flex; gap:10px;">
+            <button type="submit" class="btn-red" style="flex:1;">Submit</button>
+            <button type="button" class="btn-grey" style="flex:1;" onclick="document.getElementById('reviewModal').style.display='none'">Cancel</button>
+        </div>
+    </form>
+</div>
+
+<div class="container" style="padding-top: 30px;">
+    
+    <div class="section">
+        <h2>About the movie</h2>
+        <p style="line-height: 1.7; color:#444;">{{ movie.description }}</p>
+    </div>
+
+    <div class="section">
+        <h2>Cast</h2>
+        {% if movie.actors.all %}
+        <div class="cast-scroll">
+            {% for actor in movie.actors.all %}
+            <div class="cast-item">
+                <img src="{{ actor.image.url }}" alt="{{ actor.name }}">
+                <div>{{ actor.name }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p style="color:#888;">No cast details added yet.</p>
+        {% endif %}
+        <p style="margin-top:15px;"><b>Director:</b> {{ movie.director }} | <b>Music:</b> {{ movie.music }}</p>
+    </div>
+
+    <div class="section">
+        <h2>Top reviews</h2>
+        {% if reviews %}
+            {% for review in reviews %}
+            <div class="review-card">
+                <b>{{ review.user.username }}</b> <span class="star"><i class="fa-solid fa-star"></i> {{ review.rating }}/10</span>
+                <p style="margin:8px 0; font-weight:600;">{{ review.title }}</p>
+                <p style="color:#555;">{{ review.text }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+        <p style="color:#888;">No reviews yet. Be the first to review!</p>
+        {% endif %}
+    </div>
+
+    <div class="section" id="bookTickets">
+        <h2>Book Tickets</h2>
+        <div class="date-row">
+            {% for d in dates %}
+            <a href="?date={{ d|date:'Y-m-d' }}" class="date-box {% if d == selected_date %}active{% endif %}">
+                <div style="font-size:18px; font-weight:700;">{{ d|date:"d" }}</div>
+                <div style="font-size:12px;">{{ d|date:"D" }}</div>
+            </a>
+            {% endfor %}
+        </div>
+
+        {% if theatres_dict %}
+        <div class="theatres-grid">
+            {% for theatre, shows in theatres_dict.items %}
+            <div class="theatre-block">
+                <div class="theatre-name">
+                    <i class="fa-solid fa-building-columns" style="color:#777;"></i> {{ theatre.name }}
+                </div>
+                <div class="show-times"> 
+                    {% for show in shows %}
+                    <a href="{% url 'seat_selection' show_id=show.id %}" class="show-btn">{{ show.time|time:"h:i A" }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+            <p style="text-align:center; color:#888; margin-top:20px;">No shows available for this date</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="trailer-popup" id="trailerPopup">
+    <div style="width:80%; max-width:900px; position:relative;">
+        <i class="fa-solid fa-xmark" style="position:absolute; top:-40px; right:0; color:#fff; font-size:40px; cursor:pointer;" onclick="closeTrailer()"></i>
+        <a id="youtubeLink" href="" target="_blank" style="background:#f84464; color:#fff; padding:20px; display:block; text-align:center; border-radius:10px; font-size:20px; text-decoration:none;"><i class="fa-brands fa-youtube"></i> Watch on YouTube</a>
+    </div>
+</div>
+
+<script>
+function scrollToShows() { document.getElementById('bookTickets').scrollIntoView({behavior: "smooth"}); }
+function openTrailer(url) { document.getElementById('youtubeLink').href = url; document.getElementById('trailerPopup').style.display = 'flex'; }
+function closeTrailer() { document.getElementById('trailerPopup').style.display = 'none'; }
+</script>
+
+{% endblock %}

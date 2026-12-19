@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+.review-page { 
+    background: #0a0a0a; 
+    color: #fff; 
+    padding: 50px 0; 
+}
+.page-title { 
+    text-align: center; 
+    font-size: 50px; 
+    font-weight: 900; 
+    color: #fff; 
+    margin-bottom: 50px; 
+}
+.movie-poster { 
+    border-radius: 15px; 
+    overflow: hidden; 
+    box-shadow: 0 0 30px rgba(255,215,0,0.2); 
+}
+.movie-poster img { 
+    width: 100%; 
+}
+.movie-meta { 
+    color: #aaa; 
+    font-size: 14px; 
+    margin-top: 15px; 
+}
+.movie-meta i { 
+    color: #FFD700; 
+    margin-right: 5px; 
+}
+.section-head { 
+    color: #FFD700; 
+    font-size: 32px; 
+    font-weight: 800; 
+    margin: 30px 0 15px; 
+    border-left: 4px solid #FF0000; 
+    padding-left: 15px; 
+}
+.story-text { 
+    color: #ccc; 
+    line-height: 1.8; 
+    font-size: 15px; 
+}
+.review-card {
+    background: #121212;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.review-card .review-title { 
+    color: #fff; 
+    font-weight: 700; 
+    font-size: 18px; 
+}
+.review-card .review-author {
+    color: #FFD700; 
+    font-size: 13px; 
+    font-weight: 600; 
+}
+.review-card .review-text { 
+    color: #aaa; 
+    font-size: 14px; 
+    line-height: 1.7; 
+    margin-top: 10px; 
+}
+.stars { 
+    color: #FFD700; 
+}
+.award-box {
+    text-align: center;
+    padding: 25px 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    color: #fff;
+    font-weight: 800;
+}
+.award-box h2 { 
+    font-size: 40px; 
+    margin: 0; 
+}
+.award-box p { 
+    font-size: 16px; 
+    margin: 0; }
+.bg-green { 
+    background: #28a745; 
+}
+.bg-orange { 
+    background: #fd7e14; 
+}
+.bg-brown { 
+    background: #a0522d; 
+}
+.btn-book-review {
+    background: linear-gradient(90deg, #FF0000, #FFD700);
+    color: #000;
+    font-weight: 800;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    display: block;
+    text-decoration: none;
+    margin-top: 20px;
+}
+.btn-book-review:hover { color: #000; transform: scale(1.03); }
+</style>
+
+<div class="review-page">
+    <h1 class="page-title"><i class="fa-solid fa-star"></i> Review</h1>
+    
+    <div class="container">
+        <div class="row">
+            <!-- LEFT SIDE -->
+            <div class="col-md-4">
+                <h2 style="color:#fff; font-weight:800;">{{ movie.title }}</h2>
+                <div class="movie-poster">
+                    <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+                </div>
+                <p class="movie-meta">
+                    <i class="fa-solid fa-tags"></i> {{ movie.genre }} 
+                    <span style="margin:0 8px;">|</span>
+                    <i class="fa-solid fa-calendar"></i> {{ movie.release_date|date:"Y" }}
+                </p>
+                <div style="margin:15px 0;">
+                    <span class="stars">{% for i in "12345" %}<i class="fa-solid fa-star"></i>{% endfor %}</span>
+                    <span style="margin-left:10px; border:1px solid #555; padding:2px 8px; border-radius:4px; font-size:12px; color:#aaa;">{{ movie.rating_text }}</span>
+                </div>
+                <div class="award-box bg-green">
+                    <h2>{{ awards }}</h2>
+                    <p>Film Critics Award</p>
+                </div>
+                <div class="award-box bg-orange">
+                    <h2>{{ nominations }}</h2>
+                    <p>Nominations</p>
+                </div>
+                <div class="award-box bg-brown">
+                    <h2>{{ wins }}</h2>
+                    <p>Awards</p>
+                </div>
+                <a href="{% url 'movie_details' movie.id %}" class="btn-book-review"><i class="fa-solid fa-ticket"></i> Book Tickets</a>
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="col-md-8">
+                <h3 class="section-head"><i class="fa-solid fa-book-open"></i> Story</h3>
+                <p class="story-text">{{ movie.description }}</p>
+
+                <h3 class="section-head"><i class="fa-solid fa-comments"></i> Review</h3>
+
+                <!-- WRITE REVIEW FORM -->
+                {% if request.session.user_id %} 
+                <div class="review-card" style="background:#1a1a1a; border:1px solid #FFD700;">
+                    <h4 style="color:#FFD700; margin-bottom:15px; font-weight:700;">Write Your Review</h4>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <label style="color:#ccc; font-size:14px; display:block; margin-bottom:5px;">Rating</label>
+                        <select name="rating" required style="width:100%; padding:10px; background:#0a0a0a; color:#fff; border:1px solid #333; border-radius:8px; margin-bottom:15px;">
+                            <option value="5">⭐ 5 Star - Excellent</option>
+                            <option value="4">⭐ 4 Star - Good</option>
+                            <option value="3">⭐ 3 Star - Average</option>
+                            <option value="2">⭐ 2 Star - Bad</option>
+                            <option value="1">⭐ 1 Star - Terrible</option>
+                        </select>
+                        <label style="color:#ccc; font-size:14px; display:block; margin-bottom:5px;">Title</label>
+                        <input type="text" name="title" placeholder="Ex: Amazing Movie!" required style="width:100%; padding:10px; background:#0a0a0a; color:#fff; border:1px solid #333; border-radius:8px; margin-bottom:15px;">
+                        <label style="color:#ccc; font-size:14px; display:block; margin-bottom:5px;">Your Review</label>
+                        <textarea name="text" rows="4" placeholder="Write your experience about this movie..." required style="width:100%; padding:10px; background:#0a0a0a; color:#fff; border:1px solid #333; border-radius:8px; margin-bottom:15px;"></textarea>
+                        <button type="submit" class="btn-book-review" style="width:100%;"><i class="fa-solid fa-paper-plane"></i> Submit Review</button>
+                    </form>
+                </div>
+                {% else %}
+                <div class="review-card"><p style="text-align:center; color:#aaa;">Please <a href="{% url 'login_view' %}" style="color:#FFD700; font-weight:700;">Login</a> to write a review</p></div>
+                {% endif %}
+
+                <!-- ALL REVIEWS LIST -->
+                {% for review in reviews %}
+                <div class="review-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="review-title">{{ review.title }}</span>
+                        <span class="stars">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= review.rating %}<i class="fa-solid fa-star"></i>
+                                {% else %}<i class="fa-regular fa-star" style="color:#444;"></i>{% endif %}
+                            {% endfor %}
+                        </span>
+                    </div>
+                    <p class="review-author"><i class="fa-solid fa-user"></i> {{ review.user.name }} - {{ review.created_at|date:"d M Y" }}</p>
+                    <p class="review-text">{{ review.text }}</p>
+                </div>
+                {% empty %}
+                <div class="review-card"><p style="text-align:center; color:#aaa;">No reviews yet. Be the first to review!</p></div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

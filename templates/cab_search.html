@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+.cab-hero {
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 50px; 
+    padding: 80px 20px; 
+    background: #0a0a0a; 
+    min-height: 80vh;
+}
+
+.cab-hero-text h1 {
+    color: #FFD700; 
+    font-size: 42px; 
+    font-weight: 800;
+}
+
+.search-box {
+    background: #121212; 
+    border: 2px solid #FFD700; 
+    padding: 30px; 
+    border-radius: 15px; 
+    width: 100%; 
+    max-width: 420px;
+}
+
+.search-box h4 {
+    color: #FFD700; 
+    margin-bottom: 20px; 
+    text-align: center;
+}
+
+.search-box label {
+    color: #FFD700; 
+    font-weight: 600; 
+    font-size: 14px; 
+    display: flex; 
+    align-items: center; 
+    gap: 5px;
+}
+
+.search-box input {
+    background: #222; 
+    border: 1px solid #333; 
+    color: #fff; 
+    padding: 12px; 
+    border-radius: 8px; 
+    width: 100%; 
+    margin-bottom: 15px;
+}
+
+.btn-search {
+    background: linear-gradient(90deg, #FF0000, #FFD700); 
+    color: #000; 
+    width: 100%; 
+    padding: 14px; 
+    border: none; 
+    border-radius: 10px; 
+    font-weight: 700; 
+    font-size: 18px;
+}
+</style>
+
+<div class="cab-hero">
+    <div class="cab-hero-text">
+        <h1>Reliable Rides, <br>Affordable Fares</h1>
+        <p style="color:#aaa;">Always on Time.</p>
+        <img src="{% static 'images/fastTrack-hero-car.avif' %}" alt="car" style="width:450px; margin-top:20px;">
+    </div>
+    <div class="search-box">
+        <h4><i class="fa-solid fa-taxi"></i> Book a Ride</h4>
+        <form method="POST" action="{% url 'cab_list' %}">
+            {% csrf_token %}
+            <label><i class="fa-solid fa-circle-dot" style="color:#00FF00;"></i> From</label>
+            <input type="text" name="from_loc" placeholder="Enter Pickup Location" required>
+            
+            <label><i class="fa-solid fa-location-dot" style="color:#FF0000;"></i> To</label>
+            <input type="text" name="to_loc" placeholder="Enter Drop Location" required>
+            
+            <label><i class="fa-solid fa-calendar"></i> Pickup Time</label>
+            <input type="datetime-local" name="pickup_time" required>
+            
+            <button type="submit" class="btn-search">Search cabs</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

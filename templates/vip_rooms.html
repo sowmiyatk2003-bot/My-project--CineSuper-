@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+body {
+    background: #0a0a0a;
+    color: #e0e0e0;
+}
+
+.vip-header {
+    padding: 30px 0;
+    text-align: center;
+    border-bottom: 1px solid #222;
+}
+
+.vip-header h2 {
+    color: #fff; /* Gold remove panniten */
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.filter-box {
+    background: #121212;
+    border: 1px solid #2a2a2a; /* border konjam light */
+    border-radius: 10px;
+    padding: 20px;
+    position: sticky;
+    top: 90px;
+}
+
+.filter-box h5, .filter-box h6 {
+    color: #fff; /* Gold remove */
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.filter-box .form-check {
+    color: #ccc;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* ROOM CARD - SIMPLE */
+.room-card {
+    background: #121212;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    overflow: hidden;
+    transition: .2s;
+}
+
+.room-card:hover {
+    transform: translateY(-3px);
+    border-color: #333; /* Gold glow remove */
+    box-shadow: none; /* Glow remove */
+}
+
+.room-img {
+    width: 320px;
+    height: 200px;
+    object-fit: cover;
+}
+
+.room-info {
+    padding: 20px;
+    flex: 1;
+}
+
+.room-info h4 a {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+.room-info h4 a:hover {
+    color: #E50914; /* Hover la BMS red */
+}
+
+.room-location {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.room-desc {
+    color: #999;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.rating-badge {
+    background: #333; /* Gold remove */
+    color: #FFD700; /* Star mattum gold */
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.price-tag {
+    color: #E50914; /* BMS Red */
+    font-size: 24px;
+    font-weight: 800;
+}
+
+/* BUTTON - SIMPLE RED */
+.btn-select {
+    background: #E50914; /* Gradient remove */
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.btn-select:hover {
+    background: #f84464; /* Simple hover */
+    transform: none; /* Scale remove */
+    box-shadow: none; /* Glow remove */
+}
+
+.help-card {
+    background: #1a1a1a; 
+    padding: 15px; 
+    border-radius: 8px; 
+    border: 1px solid #2a2a2a;
+}
+.help-card h6 { color: #fff; }
+</style>
+
+<div class="vip-header">
+    <h2><i class="fa-solid fa-crown"></i> VIP Private Rooms</h2> <!-- Crown vechum, but small -->
+    <p class="text-secondary">Book luxury private theaters for your group</p>
+</div>
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-3">
+            <div class="filter-box">
+                <h5><i class="fa-solid fa-sliders"></i> Filter Options</h5>
+                
+                <div class="form-check"><input class="form-check-input" type="checkbox"> <label class="form-check-label">Free Parking</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox"> <label class="form-check-label">Free WiFi</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox"> <label class="form-check-label">Air Conditioning</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox"> <label class="form-check-label">4K Screen</label></div>
+
+                <hr style="border-color:#2a2a2a; margin: 20px 0;">
+
+                <h6><i class="fa-solid fa-indian-rupee-sign"></i> Price Range</h6>
+                <div class="form-check"><input class="form-check-input" type="checkbox"> <label class="form-check-label">₹0 - ₹2000 /Hour</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox"> <label class="form-check-label">₹2000 - ₹4000 /Hour</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox"> <label class="form-check-label">₹4000+ /Hour</label></div>
+
+                <hr style="border-color:#2a2a2a; margin: 20px 0;">
+
+                <div class="help-card">
+                    <h6><i class="fa-solid fa-headset"></i> Need Help?</h6>
+                    <p style="color:#aaa; font-size:13px; margin:0;">
+                        Call us 24/7 <br>
+                        <b style="color:white; font-size:15px;">+91 98765 43210</b>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            {% for room in rooms %}
+            <div class="room-card">
+                <a href="{% url 'vip_room_detail' room.id %}">
+                {% if room.image1 %}
+                <img src="{{ room.image1.url }}" class="room-img">
+                {% else %}
+                <img src="https://via.placeholder.com/320x200/121212/555?text=VIP+Room" class="room-img">
+                {% endif %}
+                </a>
+                <div class="room-info">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h4><a href="{% url 'vip_room_detail' room.id %}">{{ room.name }}</a></h4>
+                            <p class="room-location"><i class="fa-solid fa-location-dot"></i> {{ room.location }}</p>
+                        </div>
+                        <div class="rating-badge"><i class="fa-solid fa-star"></i> {{ room.rating }}</div>
+                    </div>
+                    <p class="room-desc">{{ room.description|truncatewords:18 }}</p>
+                    <p style="color:#aaa; font-size:14px;"><i class="fa-solid fa-users"></i> Upto {{ room.capacity }} Persons | <i class="fa-solid fa-tv"></i> 4K Screen</p>
+                    <hr style="border-color:#2a2a2a;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="price-tag">₹{{ room.price_per_hour }} <small style="font-size:14px;color:#aaa;">/Hour</small></div>
+                        </div>
+                        <a href="{% url 'vip_room_detail' room.id %}" class="btn btn-select">Select Dates</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-secondary">No VIP Rooms Available</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

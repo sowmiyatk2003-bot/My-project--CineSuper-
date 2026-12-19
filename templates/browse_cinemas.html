@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+body { 
+    background: #f5f5f5 !important; 
+}
+
+.browse-container { 
+    max-width: 1200px; 
+    margin: 40px auto; 
+    padding: 20px; 
+}
+
+.browse-title { 
+    font-size: 28px; 
+    font-weight: 800; 
+    color: #000; 
+    margin-bottom: 20px; 
+}
+
+.filter-row { 
+    display: flex; 
+    gap: 15px; 
+    margin-bottom: 30px; 
+}
+
+.filter-row select { 
+    padding: 12px; 
+    border: 1px solid #ddd; 
+    border-radius: 8px; 
+    font-size: 16px; 
+    width: 250px; 
+}
+
+.theatre-grid { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px; 
+}
+
+.theatre-card { 
+    background: #fff; 
+    border: 1px solid #ddd; 
+    padding: 20px; 
+    border-radius: 10px; 
+    text-decoration: none; 
+    color: #333; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+}
+
+.theatre-card h4 { 
+    font-size: 16px; 
+    font-weight: 700; 
+    margin-bottom: 8px; 
+    color: #000; 
+}
+
+.theatre-card h4 i { 
+    color: #f84464; 
+    margin-right: 8px; 
+}
+
+.theatre-card p { 
+    font-size: 13px; 
+    color: #666; 
+}
+</style>
+
+<div class="browse-container">
+    <h2 class="browse-title">Browse by Cinemas</h2>
+    
+    <form method="GET" class="filter-row">
+        <select name="state" onchange="this.form.submit()">
+            <option value="">Select State</option>
+            {% for state in states %}
+            <option value="{{ state.id }}" {% if selected_state == state.id %}selected{% endif %}>{{ state.name }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="city" onchange="this.form.submit()">
+            <option value="">Select City</option>
+            {% for city in cities %}
+            <option value="{{ city.id }}" {% if selected_city == city.id %}selected{% endif %}>{{ city.name }}</option>
+            {% endfor %}
+        </select>
+    </form>
+
+    <div class="theatre-grid">
+        {% for theatre in theaters %}
+        <a href="{% url 'movies_by_theater' theatre.id %}" class="theatre-card">
+            <h4><i class="fa-regular fa-heart"></i> {{ theatre.name }}</h4>
+            <p>{{ theatre.address }}</p>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,321 @@
+{% extends 'base.html' %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* un style ellam same ah irukum */
+body {
+    background: #000; 
+    color: #fff; 
+    font-family: 'Roboto', sans-serif;
+}
+
+.review-wrapper {
+    max-width: 1200px; 
+    margin: 30px auto; 
+    padding: 0 20px;
+}
+
+.review-title {
+    text-align: center; 
+    font-size: 24px; 
+    font-weight: 800; 
+    margin-bottom: 30px; 
+    color: #fff;
+}
+
+.review-title i {
+    color: #ff4d6d; 
+    margin-right: 10px;
+}
+
+.main-grid {
+    display: grid; 
+    grid-template-columns: 2fr 1fr; 
+    gap: 30px;
+}
+
+.card {
+    background: #181818; 
+    padding: 25px; 
+    border-radius: 12px; 
+    border: 1px solid #2a2a2a; 
+    margin-bottom: 20px; 
+    transition: 0.3s; 
+    color: #fff;
+}
+
+.card:hover {
+    border-color: #ff4d6d;
+}
+
+.card-header {
+    font-size: 18px; 
+    font-weight: 700; 
+    margin-bottom: 20px; 
+    display: flex; 
+    align-items: center; 
+    color: #fff;
+}
+
+.card-header i {
+    color: #ff4d6d; 
+    margin-right: 10px;
+}
+
+.movie-detail {
+    display: flex; 
+    gap: 20px;
+}
+
+.movie-poster {
+    width: 120px; 
+    height: 160px; 
+    border-radius: 8px; 
+    object-fit: cover;
+}
+
+.movie-info h2 {
+    font-size: 22px; 
+    font-weight: 800; 
+    margin-bottom: 8px; 
+    color: #fff;
+} 
+
+.movie-meta {
+    color: #fff; 
+    font-size: 13px; 
+    margin-bottom: 5px;
+}
+
+.movie-meta i {
+    color: #ff4d6d; 
+    margin-right: 6px; 
+    width: 12px;
+}
+
+.ticket-info {
+    display: flex; 
+    justify-content: space-between; 
+    padding-top: 15px; 
+    margin-top: 15px; 
+    border-top: 1px solid #333; 
+    color: #fff;
+}
+
+.ticket-info .label {
+    color: #fff; 
+    font-size: 14px;
+}
+
+.ticket-info .price {
+    font-weight: 700; 
+    font-size: 16px; 
+    color: #fff;
+} 
+
+.detail-row {
+    display: flex; 
+    justify-content: space-between; 
+    margin-bottom: 12px; 
+    font-size: 14px; 
+    color: #fff;
+}
+
+.detail-row .label {
+    color: #fff;
+}
+
+.detail-row span:last-child {
+    color: #fff;
+} 
+
+.seat-tag {
+    background: #222; 
+    border: 1px solid #ff4d6d; 
+    color: #ff4d6d; 
+    padding: 5px 12px; 
+    border-radius: 5px; 
+    font-size: 12px; 
+    font-weight: 700; 
+    margin-left: 5px;
+}
+
+.form-group label {
+    color: #fff;
+} 
+
+.form-group input {
+    width: 100%; 
+    padding: 12px; 
+    background: #222; 
+    border: 1px solid #333; 
+    border-radius: 8px; 
+    color: #fff; 
+    transition: 0.2s;
+}
+
+.form-group input::placeholder {
+    color: #aaa;
+} 
+
+.form-group input:focus {
+    border-color: #ff4d6d; 
+    outline: none;
+}
+
+.right-panel {
+    position: sticky; 
+    top: 20px; 
+    height: fit-content;
+}
+
+.payment-row {
+    display: flex; 
+    justify-content: space-between; 
+    margin-bottom: 12px; 
+    font-size: 14px; 
+    color: #fff;
+}
+
+.payment-row span:last-child {
+    color: #fff;
+}
+
+.payment-row.total {
+    font-size: 20px; 
+    font-weight: 800; 
+    color: #fff; 
+    border-top: 1px solid #333; 
+    padding-top: 15px; 
+    margin-top: 15px;
+}
+
+.payment-row.total .amount {
+    color: #ff4d6d;
+}
+
+.btn-pay {
+    width: 100%; 
+    background: #ff4d6d; 
+    color: #fff; 
+    padding: 15px; 
+    border: none; 
+    border-radius: 10px; 
+    font-size: 16px; 
+    font-weight: 800; 
+    cursor: pointer; 
+    margin-top: 20px; 
+    transition: 0.3s;
+}
+
+.btn-pay:hover {
+    background: #e03e5c; 
+    transform: translateY(-2px);
+}
+
+.timer-bar {
+    background: #2a1a3d; 
+    color: #fff; 
+    text-align: center; 
+    padding: 10px; 
+    border-radius: 8px; 
+    margin-bottom: 20px; 
+    font-size: 13px;
+}
+
+.timer-bar span {
+    color: #fff; 
+    font-weight: 700;
+}
+
+.terms-text {
+    font-size: 12px; 
+    color: #fff;
+}
+</style>
+
+<div class="review-wrapper">
+    <h1 class="review-title"><i class="fa-solid fa-receipt"></i> Review your booking</h1>
+
+    <!-- FORM ITHULA START AAGUDHU - FULL PAGE AH COVER PANUM -->
+    <form method="POST" action="" id="bookingForm">
+        {% csrf_token %}
+        
+        <div class="main-grid">
+            <!-- LEFT SIDE -->
+            <div class="left-panel">
+                <div class="card">
+                    <div class="movie-detail">
+                        <img src="{{ show.movie.poster.url }}" class="movie-poster">
+                        <div class="movie-info">
+                            <h2>{{ show.movie.title }}</h2>
+                            <p class="movie-meta"><i class="fa-solid fa-building"></i> {{ show.theatre.name }}, {{ show.theatre.city }}</p>
+                            <p class="movie-meta"><i class="fa-solid fa-calendar"></i> {{ show.date }}</p>
+                            <p class="movie-meta"><i class="fa-solid fa-clock"></i> {{ show.time|time:"h:i A" }}</p>
+                            <div class="ticket-info">
+                                <div>
+                                    <div class="label">{{ seats|length }} Ticket{% if seats|length > 1 %}s{% endif %}</div>
+                                    <div style="font-size:12px; color:#fff;">{% for s in seats %}{{ s }} {% endfor %}</div> 
+                                </div>
+                                <div class="price">₹{{ total }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><i class="fa-solid fa-user"></i> Your details</div>
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="text" name="mobile" value="{{ mobile }}" placeholder="Enter 10 digit mobile number" required maxlength="10">
+
+                        <label>Email Address</label>
+                        <input type="email" name="email"  placeholder="Enter your email" required>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><i class="fa-solid fa-ticket"></i> Booking Summary</div>
+                    <div class="detail-row">
+                        <span class="label">Tickets</span>
+                        <span>{{ seats|length }} Ticket{% if seats|length > 1 %}s{% endif %}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Selected Seats</span>
+                        <span>
+                            {% for s in seats %}
+                            <span class="seat-tag">{{ s }}</span>
+                            {% endfor %}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="right-panel">
+                <div class="card">
+                    <div class="card-header"><i class="fa-solid fa-receipt"></i> Payment summary</div>
+                    <div class="payment-row">
+                        <span>Order amount</span>
+                        <span>₹{{ total }}</span>
+                    </div>
+                    <div class="payment-row">
+                        <span>Booking charge</span>
+                        <span>₹30</span>
+                    </div>
+                    <div class="payment-row total">
+                        <span>To be paid</span>
+                        <span class="amount">₹{{ total|add:30 }}</span>
+                    </div>
+                    <button type="submit" class="btn-pay">PAY NOW ₹{{ total|add:30 }}</button> <!-- form="bookingForm" remove panniten -->
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><i class="fa-solid fa-circle-question"></i> Terms and conditions</div>
+                    <p class="terms-text">Tickets once booked cannot be cancelled or exchanged.</p>
+                </div>
+            </div>
+        </div>
+    </form> <!-- FORM ITHULA MUDIYUDHU -->
+</div>
+{% endblock %}

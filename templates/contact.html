@@ -1,0 +1,269 @@
+{% extends 'base.html' %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+body {
+    background: #f5f5f5; /* White/Light Grey bg */
+    color: #333;
+}
+
+.contact-banner {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=2070') center/cover;
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+}
+
+.contact-banner h1 {
+    font-size: 48px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.contact-banner p {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+.contact-container {
+    max-width: 1200px;
+    margin: -50px auto 50px auto; /* overlap banner */
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+/* LEFT FORM */
+.form-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.form-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #222;
+}
+.form-card h3:after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: #E50914; /* BMS Red line */
+    margin-top: 8px;
+}
+
+.form-group { margin-bottom: 18px; }
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+    display: block;
+    margin-bottom: 6px;
+}
+.form-group label .req { color: #E50914; }
+
+.form-control, .form-select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #fff;
+}
+.form-control:focus, .form-select:focus {
+    outline: none;
+    border-color: #E50914;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.btn-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.btn-reset {
+    background: #fff;
+    border: 1px solid #E50914;
+    color: #E50914;
+    padding: 12px 30px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+.btn-submit {
+    background: #ccc; /* disabled grey */
+    border: none;
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+.btn-submit.active { background: #E50914; } /* enabled red */
+
+/* RIGHT SIDE INFO */
+.info-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    height: fit-content;
+}
+.info-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #222;
+}
+.info-card h3:after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: #E50914;
+    margin-top: 8px;
+}
+
+.info-item {
+    display: flex;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+.info-item:last-child { border: none; }
+.info-item i {
+    color: #777;
+    font-size: 18px;
+    margin-top: 3px;
+}
+.info-item p {
+    margin: 0;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+}
+.info-item a {
+    color: #E50914;
+    text-decoration: none;
+}
+
+.breadcrumb {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+    font-size: 13px;
+    color: #777;
+}
+
+.privacy-note {
+    background: #f9f9f9;
+    padding: 30px 20px;
+    font-size: 12px;
+    color: #666;
+    line-height: 1.6;
+}
+.privacy-note a { color: #E50914; text-decoration: none; }
+</style>
+
+<!-- BANNER -->
+<div class="contact-banner">
+    <h1>Contact Us</h1>
+    <p>Drop Us A Line, Get In Touch!</p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="contact-container">
+    <!-- LEFT FORM -->
+    <div class="form-card">
+        <h3>Write to us by filling in the form below</h3>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <select name="query_type" class="form-select" required>
+                    <option>For Customer Queries</option>
+                    <option>For Business Queries</option>
+                    <option>For Complaint</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><span class="req">*</span> Name</label>
+                <input type="text" name="name" class="form-control" placeholder="Please enter your name" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label><span class="req">*</span> Email</label>
+                    <input type="email" name="email" class="form-control" placeholder="Please enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label><span class="req">*</span> Mobile Number</label>
+                    <input type="tel" name="phone" class="form-control" placeholder="eg: 98765XXXXX" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Message</label>
+                <textarea name="message" class="form-control" rows="5" placeholder="Type message here"></textarea>
+            </div>
+
+            <!-- reCAPTCHA - dummy box -->
+            <div style="border:1px solid #ddd; padding:10px; border-radius:6px; display:flex; align-items:center; gap:10px; margin-bottom:20px;">
+                <input type="checkbox" required>
+                <span>I'm not a robot</span>
+            </div>
+
+            <div class="btn-row">
+                <button type="reset" class="btn-reset">Reset</button>
+                <button type="submit" class="btn-submit">Submit</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- RIGHT INFO -->
+    <div class="info-card">
+        <h3>Contact us</h3>
+        <div class="info-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <p><b>CineSuper Private Limited</b><br>
+            123, Main Road, Gandhipuram,<br>
+            Coimbatore, Tamil Nadu - 641012</p>
+        </div>
+        <div class="info-item">
+            <i class="fa-solid fa-copy"></i>
+            <p>CIN-U12345TN2024PTC123456</p>
+        </div>
+        <div class="info-item">
+            <i class="fa-solid fa-link"></i>
+            <p><a href="https://www.cinesuper.com">https://www.cinesuper.com</a></p>
+        </div>
+    </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">Home → Contactus</div>
+
+<!-- PRIVACY NOTE -->
+<div class="privacy-note">
+    <b>Privacy Note</b><br><br>
+    By using www.cinesuper.com, you are fully accepting the Privacy Policy available at 
+    <a href="#">https://cinesuper.com/privacy</a> governing your access to CineSuper and provision of services by CineSuper to you.
+</div>
+
+{% endblock %}

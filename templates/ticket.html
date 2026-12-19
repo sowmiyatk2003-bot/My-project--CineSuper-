@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+.ticket-box {
+    max-width: 600px; 
+    margin: 50px auto; 
+    background: #111; 
+    border: 2px dashed #FF0000;
+    border-radius: 20px; 
+    padding: 30px; 
+    color: #fff;
+}
+
+.ticket-header { 
+    text-align: center; 
+    border-bottom: 1px dashed #333; 
+    padding-bottom: 20px; 
+}
+
+.ticket-header h2 { 
+    color: #FFD700; 
+}
+
+.ticket-body { 
+    display: flex; 
+    gap: 20px; 
+    margin-top: 20px; 
+}
+
+.ticket-poster { 
+    width: 150px; 
+    border-radius: 10px; 
+}
+
+.ticket-info p { 
+    margin: 8px 0; 
+    font-size: 15px; 
+}
+
+.ticket-info i { 
+    color: #FF0000; 
+    margin-right: 10px; 
+    width: 20px; 
+}
+
+.qr { 
+    text-align: center; 
+    margin-top: 20px; 
+    padding-top: 20px; 
+    border-top: 1px dashed #333; 
+}
+
+.btn-print { 
+    background: #FF0000; 
+    color: #fff; 
+    border: none; 
+    padding: 10px 20px; 
+    border-radius: 10px; 
+    width: 100%; 
+    font-weight: 800; 
+    cursor: pointer; 
+}
+</style>
+
+<div class="ticket-box">
+    <div class="ticket-header">
+        <h2><i class="fa-solid fa-ticket"></i> CineSuper Ticket</h2>
+        <p>Order #{{ booking.id }}</p>
+    </div>
+    <div class="ticket-body">
+        <img src="{{ booking.show.movie.poster.url }}" class="ticket-poster">
+        <div class="ticket-info">
+            <h3>{{ booking.show.movie.title }}</h3>
+            <p><i class="fa-solid fa-building"></i> {{ booking.show.theater.name }}</p>
+            <p><i class="fa-solid fa-location-dot"></i> {{ booking.show.theatre.city.name }}</p>
+            <p><i class="fa-solid fa-calendar"></i> {{ booking.show.date }} | {{ booking.show.time }}</p>
+            <p><i class="fa-solid fa-chair"></i> Seats: <b style="color:#4ade80;">{{ booking.seats }}</b></p>
+            <p><i class="fa-solid fa-indian-rupee-sign"></i> Total: ₹{{ booking.total_amount }}</p>
+        </div>
+    </div>
+    <div class="qr">
+        <p>Show this QR at Theatre Gate</p>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data={{ booking.id }}" alt="">
+    </div>
+    <button class="btn-print" onclick="window.print()">Print Ticket</button>
+</div>
+{% endblock %}

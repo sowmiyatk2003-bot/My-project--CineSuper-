@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+.track-box { 
+    max-width: 700px; 
+    margin: 50px auto; 
+    background: #111; 
+    border-radius: 20px; 
+    padding: 30px; 
+    color: #fff; 
+}
+
+.track-header { 
+    text-align: center; 
+    margin-bottom: 30px; 
+}
+
+.track-header h2 { 
+    color: #FFD700; 
+}
+
+.rest-info { 
+    display: flex; 
+    gap: 15px; 
+    align-items: center; 
+    margin-bottom: 20px; 
+}
+
+.rest-info img { 
+    width: 80px; 
+    height: 80px; 
+    border-radius: 10px; 
+}
+
+.status-bar { 
+    display: flex; 
+    justify-content: space-between; 
+    margin: 40px 0; 
+}
+
+.status-step { 
+    text-align: center; 
+    color: #555; 
+}
+
+.status-step.active { 
+    color: #4ade80; 
+}
+
+.status-step i { 
+    font-size: 30px; 
+    margin-bottom: 10px; 
+}
+</style>
+
+<div class="track-box">
+    <div class="track-header">
+        <h2><i class="fa-solid fa-truck"></i> Track Your Order</h2>
+        <p>Order #{{ order.id }}</p>
+    </div>
+    <div class="rest-info">
+        <img src="{{ order.items.first.food_item.restaurant.image.url }}">
+        <div>
+            <h3>{{ order.items.first.food_item.restaurant.name }}</h3>
+            <p>{{ order.items.count }} Items | ₹{{ order.total }}</p>
+        </div>
+    </div>
+
+    <div class="status-bar">
+        <div class="status-step active"><i class="fa-solid fa-check-circle"></i><p>Order Placed</p></div>
+        <div class="status-step active"><i class="fa-solid fa-utensils"></i><p>Preparing</p></div>
+        <div class="status-step"><i class="fa-solid fa-motorcycle"></i><p>Out for Delivery</p></div>
+        <div class="status-step"><i class="fa-solid fa-house"></i><p>Delivered</p></div>
+    </div>
+    <p style="text-align:center; color:#aaa;">Estimated Delivery: 30 mins</p>
+</div>
+{% endblock %}

@@ -1,0 +1,276 @@
+{% extends 'base.html' %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>  
+body {
+    background: #000; 
+    color: #fff; 
+    font-family: 'Roboto', sans-serif;
+}
+
+.seat-container {
+    padding: 30px 20px; 
+    max-width: 900px; 
+    margin: 0 auto;
+}
+
+.movie-info {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 30px; 
+    border-bottom: 1px solid #333; 
+    padding-bottom: 20px;
+}
+
+.movie-info h2 {
+    font-size: 24px; 
+    font-weight: 800;
+}
+
+.movie-info p {
+    color: #aaa; 
+    font-size: 14px;
+}
+
+.movie-info i {
+    color: #f84464; 
+    margin-right: 8px;
+}
+
+.screen {
+    width: 80%; 
+    height: 8px; 
+    background: linear-gradient(to bottom, #fff, #666); 
+    margin: 0 auto 10px; 
+    border-radius: 50%; 
+    box-shadow: 0 10px 40px rgba(255,255,255,0.4);
+}
+
+.screen-text {
+    text-align: center; 
+    color: #666; 
+    letter-spacing: 8px; 
+    font-size: 12px; 
+    margin-bottom: 40px;
+}
+
+.legend {
+    display: flex; 
+    gap: 20px; 
+    justify-content: center; 
+    margin-bottom: 30px; 
+    font-size: 13px;
+}
+
+.legend-item {
+    display: flex; 
+    align-items: center; 
+    gap: 8px;
+}
+
+.legend-box {
+    width: 18px; 
+    height: 18px; 
+    border-radius: 4px; 
+    border: 1px solid #555;
+}
+
+.legend-available {
+    background: #222;
+}
+
+.legend-selected {
+    background: #f84464;
+}
+
+.legend-booked {
+    background: #444;
+}
+
+.seat-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.seat-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.row-label {
+    width: 35px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #888;
+    margin-right: 20px;
+    flex-shrink: 0;
+}
+.seat {
+    width: 35px; 
+    height: 35px; 
+    border: 1px solid #555; 
+    border-radius: 6px; 
+    background: #222; 
+    color: #fff !important; 
+    font-size: 10px; /* 11px -> 10px. A22 kuda fit aagum */
+    font-weight: 600; /* bold add pannen */
+    cursor: pointer; 
+    transition: 0.2s; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+}
+
+.seat:hover {
+    border-color: #f84464;
+}
+
+/* FORCE SEAT TEXT TO SHOW */
+.seat {
+    background: #2a2a2a !important;
+    color: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    border: 1px solid #444 !important;
+}
+.seat.selected {
+    background: #f84464 !important;
+    color: #fff !important;
+}
+.seat.booked {
+    background: #555 !important;
+    color: #999 !important;
+}
+
+.summary-box {
+    position: fixed; 
+    bottom: 0; 
+    left: 0; 
+    right: 0; 
+    background: #1a1a1a; 
+    padding: 15px 40px; 
+    border-top: 1px solid #333; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+}
+
+.summary-left p {
+    margin: 0; 
+    font-size: 14px; 
+    color: #aaa;
+}
+
+.summary-left span {
+    color: #fff; 
+    font-weight: 700; 
+    font-size: 16px;
+}
+
+.btn-proceed {
+    background: #f84464; 
+    color: #fff; 
+    padding: 12px 35px; 
+    border: none; 
+    border-radius: 8px; 
+    font-size: 16px; 
+    font-weight: 700; 
+    cursor: pointer;
+}
+
+.btn-proceed:disabled {
+    background: #555; 
+    cursor: not-allowed;
+}
+
+</style>
+<div class="seat-container">
+    <div class="movie-info">
+        <div>
+            <h2><i class="fa-solid fa-film"></i> {{ show.movie.title }}</h2>
+            <p><i class="fa-solid fa-building"></i> {{ show.theatre.name }} - {{ show.theatre.city }} 
+            | <i class="fa-solid fa-calendar"></i> {{ show.date }} 
+            | <i class="fa-solid fa-clock"></i> {{ show.time|time:"h:i A" }}</p>
+        </div>
+        <div>
+            <p style="font-size:18px;"><i class="fa-solid fa-indian-rupee-sign"></i> {{ show.price }} <span style="font-size:12px; color:#aaa;">per ticket</span></p>
+        </div>
+    </div>
+    
+    <div class="screen"></div>
+    <p class="screen-text">SCREEN</p>
+
+    <div class="legend">
+        <div class="legend-item"><div class="legend-box legend-available"></div> Available</div>
+        <div class="legend-item"><div class="legend-box legend-selected"></div> Selected</div>
+        <div class="legend-item"><div class="legend-box legend-booked"></div> Booked</div>
+    </div>
+
+    <form method="GET" action="{% url 'review_booking' show.id %}" id="bookingForm">
+        <input type="hidden" name="seats" id="seatsInput">
+        <input type="hidden" name="mobile" value="">
+
+        <div class="seat-grid">
+            {% for row, seat_numbers in rows %}
+            <div class="seat-row row-{{ forloop.counter0 }}">
+            <span class="row-label">{{ row }}</span>
+                {% for i in seat_numbers %}
+                {% with seat_no=row|add:i|stringformat:"s" %}
+                <button type="button"
+                class="seat {% if row|stringformat:'s'|add:i|stringformat:'s' in booked_seats %}booked{% endif %}"
+                data-seat="{{ row }}{{ i }}"
+                {% if row|stringformat:'s'|add:i|stringformat:'s' in booked_seats %}disabled{% endif %}>
+                {{ row }}{{ i }}
+            </button>
+            {% endwith %}
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+</form>
+</div>
+
+<div class="summary-box">
+    <div class="summary-left">
+        <p><span id="ticket-count">0 Tickets</span> | ₹<span id="total-price">0</span></p>
+    </div>
+    <button type="submit" form="bookingForm" class="btn-proceed" id="proceedBtn" disabled>PROCEED</button>
+</div>
+
+<script>
+let price = {{ show.price }};
+let selectedSeats = [];
+const seats = document.querySelectorAll('.seat:not(.booked)');
+const ticketCount = document.getElementById('ticket-count');
+const totalPrice = document.getElementById('total-price');
+const seatsInput = document.getElementById('seatsInput');
+const proceedBtn = document.getElementById('proceedBtn');
+
+seats.forEach(seat => {
+    seat.addEventListener('click', function(){
+        this.classList.toggle('selected');
+        let seatNo = this.dataset.seat;
+        if(selectedSeats.includes(seatNo)){
+            selectedSeats = selectedSeats.filter(s => s != seatNo);
+        } else {
+            selectedSeats.push(seatNo);
+        }
+        
+        ticketCount.innerText = selectedSeats.length + " Tickets";
+        totalPrice.innerText = selectedSeats.length * price;
+        seatsInput.value = selectedSeats.join(',');
+        
+        if(selectedSeats.length > 0){
+            proceedBtn.disabled = false;
+        } else {
+            proceedBtn.disabled = true;
+        }
+    });
+});
+</script>
+{% endblock %}

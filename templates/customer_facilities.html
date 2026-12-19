@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* FORCE DARK THEME */
+body { 
+    background: #000 !important; /* Full black */
+    color: #e5e5e5;
+}
+
+/* HERO */
+.hero-sec {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=2070') center/cover;
+}
+.hero-sec h1 { 
+    color: #FFD700 !important; /* CineSuper Yellow */
+    font-size: 48px; 
+    font-weight: 800; 
+    margin: 0;
+}
+.hero-sec p { 
+    color: #ccc !important; 
+    font-size: 18px; 
+    margin-top: 10px;
+}
+
+/* MAIN LAYOUT */
+.main-container {
+    max-width: 1300px;
+    margin: -50px auto 50px auto; /* hero kulla overlap */
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Left big, Right small */
+    gap: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+/* LEFT - SERVICES GRID */
+.services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 cards per row */
+    gap: 20px;
+}
+
+.service-card {
+    background: #141414 !important;
+    border: 1px solid #222 !important; /* Glow remove */
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.2s ease;
+    text-decoration: none !important;
+    display: block;
+}
+
+.service-card:hover {
+    transform: translateY(-5px) !important; /* glow remove */
+    border-color: #FFD700 !important; /* Yellow border on hover */
+    box-shadow: none !important;
+}
+.service-card .icon { 
+    font-size: 30px; 
+    margin-bottom: 12px;
+    color: #FFD700 !important; /* icon color gold */
+}
+.service-card h3 { 
+    color: #FFD700 !important; 
+    font-size: 18px; 
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+.service-card p { 
+    color: #aaa !important; 
+    font-size: 13px;
+    margin-bottom: 15px;
+    min-height: 40px;
+}
+.service-card .btn {
+    background: #E50914; /* Simple Red */
+    color: #fff !important;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    display: inline-block;
+}
+.service-card .btn:hover { background: #f84464; }
+
+/* RIGHT - CONTACT INFO */
+.contact-card {
+    background: #141414 !important;
+    border: 1px solid #222 !important;
+    border-radius: 10px;
+    padding: 25px;
+    height: fit-content;
+    position: sticky;
+    top: 90px;
+}
+.contact-card h3 {
+    color: #FFD700;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+.contact-card h3:after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: #FFD700;
+    margin-top: 8px;
+}
+.info-row {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #222;
+}
+.info-row:last-child { border: none; }
+.info-row i {
+    color: #FFD700;
+    font-size: 16px;
+    margin-top: 3px;
+}
+.info-row p {
+    margin: 0;
+    font-size: 14px;
+    color: #ccc;
+}
+
+/* REMOVE BLUE UNDERLINE */
+a { 
+    text-decoration: none !important; 
+}
+</style>
+
+<!-- HERO -->
+<div class="hero-sec">
+    <h1>OUR SERVICES</h1>
+    <p>Experience Cinema Like Never Before</p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-container">
+    
+    <!-- LEFT: SERVICES -->
+    <div class="services-grid">
+        
+        <a href="/book-tickets/" class="service-card">
+            <div class="icon"><i class="fa-solid fa-ticket"></i></div>
+            <h3>Ticket Booking</h3>
+            <p>Book your tickets instantly with QR entry.</p>
+            <span class="btn">Learn More</span>
+        </a>
+
+        <a href="/food-order/" class="service-card">
+            <div class="icon"><i class="fa-solid fa-burger"></i></div>
+            <h3>Food Ordering</h3>
+            <p>Order snacks before the movie starts.</p>
+            <span class="btn">Learn More</span>
+        </a>
+
+        <a href="#" class="service-card">
+            <div class="icon"><i class="fa-solid fa-crown"></i></div>
+            <h3>VIP Lounge</h3>
+            <p>Luxury seats and premium experience.</p>
+            <span class="btn">Learn More</span>
+        </a>
+
+        <a href="/cab-booking/" class="service-card">
+            <div class="icon"><i class="fa-solid fa-taxi"></i></div>
+            <h3>Cab Booking</h3>
+            <p>Book a cab to and from the theatre.</p>
+            <span class="btn">Learn More</span>
+        </a>
+
+        <a href="#" class="service-card">
+            <div class="icon"><i class="fa-solid fa-square-parking"></i></div>
+            <h3>Parking</h3>
+            <p>Reserve your parking slot.</p>
+            <span class="btn">Learn More</span>
+        </a>
+
+        <a href="#" class="service-card">
+            <div class="icon"><i class="fa-solid fa-gift"></i></div>
+            <h3>Offers</h3>
+            <p>Get exciting discounts.</p>
+            <span class="btn">Learn More</span>
+        </a>
+
+        <a href="#" class="service-card">
+            <div class="icon"><i class="fa-solid fa-star"></i></div>
+            <h3>Membership</h3>
+            <p>Become a Premium Member.</p>
+            <span class="btn">Learn More</span>
+        </a>
+
+        <a href="#" class="service-card">
+            <div class="icon"><i class="fa-solid fa-headset"></i></div>
+            <h3>Customer Support</h3>
+            <p>24×7 Help Center.</p>
+            <span class="btn">Learn More</span>
+        </a>
+
+        <a href="#" class="service-card">
+            <div class="icon"><i class="fa-solid fa-wheelchair"></i></div>
+            <h3>Accessibility</h3>
+            <p>Facilities for differently abled.</p>
+            <span class="btn">Learn More</span>
+        </a>
+
+    </div>
+
+    <!-- RIGHT: CONTACT INFO -->
+    <div class="contact-card">
+        <h3>Contact Us</h3>
+        <div class="info-row">
+            <i class="fa-solid fa-location-dot"></i>
+            <p><b>CineSuper Private Limited</b><br>
+            123, Main Road, Gandhipuram,<br>
+            Coimbatore, Tamil Nadu - 641012</p>
+        </div>
+        <div class="info-row">
+            <i class="fa-solid fa-phone"></i>
+            <p>+91 98765 43210<br>support@cinesuper.com</p>
+        </div>
+        <div class="info-row">
+            <i class="fa-solid fa-clock"></i>
+            <p>Mon - Sun: 9:00 AM - 11:00 PM</p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

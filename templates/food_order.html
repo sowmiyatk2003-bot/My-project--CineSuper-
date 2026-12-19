@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+body { background: #000; } /* full black bg */
+.food-page { 
+    padding: 40px 20px; 
+}
+
+.food-header h2 { 
+    font-size: 32px; 
+    font-weight: 700; 
+    color: #fff; 
+    margin-bottom: 30px;
+}
+
+.food-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
+    gap: 30px; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+}
+
+.food-card { 
+    border-radius: 16px; 
+    overflow: hidden; 
+    transition: 0.3s ease; 
+    background: #1c1c1c; /* BMS dark card */
+    text-decoration: none; 
+    color: #fff; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.food-card:hover { 
+    box-shadow: 0 8px 25px rgba(229,9,20,0.3); /* red glow on hover BMS style */
+    transform: translateY(-6px); 
+}
+
+.food-card-img { 
+    position: relative; 
+    height: 220px;
+}
+
+.food-card-img img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+}
+
+.offer-tag { 
+    position: absolute; 
+    bottom: 12px; 
+    left: 12px; 
+    background: #e50914; /* BMS red */
+    color: #fff; 
+    padding: 5px 12px; 
+    border-radius: 6px; 
+    font-size: 13px; 
+    font-weight: 700; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.promoted-tag { 
+    position: absolute; 
+    top: 12px; 
+    left: 12px; 
+    background: rgba(0,0,0,0.7); 
+    color: #fff; 
+    padding: 4px 10px; 
+    border-radius: 4px; 
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.food-card-body { 
+    padding: 15px 18px; 
+}
+
+.food-card-top { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.food-card-top h4 { 
+    font-size: 19px; 
+    font-weight: 700; 
+    margin: 0; 
+    color: #fff;
+}
+
+.rating { 
+    background: #1ba94c; /* green */
+    color: #fff; 
+    font-size: 13px; 
+    font-weight: 700; 
+    padding: 4px 8px; 
+    border-radius: 6px; 
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.food-card-mid { 
+    font-size: 14px; 
+    color: #b8b8b8; 
+    display: flex; 
+    justify-content: space-between; 
+    margin-top: 6px; 
+}
+.food-card-time {
+    font-size:13px; 
+    color:#999; 
+    margin-top:8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+</style>
+
+<div class="food-page">
+    <div class="container">
+        <div class="food-header">
+            <h2>🍽️ Food Delivery Restaurants </h2>
+        </div>
+        
+        <div class="food-grid">
+            {% for rest in restaurants %}
+            <a href="{% url 'restaurant_detail' rest.id %}" class="food-card">
+                <div class="food-card-img">
+                    {% if rest.is_promoted %}
+                    <span class="promoted-tag">PROMOTED</span>
+                    {% endif %}
+                    <img src="{{ rest.image.url }}" alt="{{ rest.name }}">
+                    {% if rest.offer %}
+                    <span class="offer-tag">{{ rest.offer }}</span>
+                    {% endif %}
+                </div>
+                <div class="food-card-body">
+                    <div class="food-card-top">
+                        <h4>{{ rest.name }}</h4>
+                        <div class="rating">{{ rest.rating }} <i class="fa-solid fa-star"></i></div>
+                    </div>
+                    <div class="food-card-mid">
+                        <span>{{ rest.category }}</span>
+                        <span>₹{{ rest.price_for_one }} for one</span>
+                    </div>
+                    <div class="food-card-time"><i class="fa-regular fa-clock"></i> {{ rest.delivery_time }} min</div>
+                </div>
+            </a>
+            {% empty %}
+            <p style="color:#fff;">Admin panel la poi Restaurant add pannunga</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

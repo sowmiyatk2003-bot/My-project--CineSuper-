@@ -1,0 +1,362 @@
+{% extends 'base.html' %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+body { 
+  background: #f5f5f5; 
+  margin: 0; 
+  padding-bottom: 140px; 
+}
+
+.gong-header { 
+  background: #fff; 
+  padding: 15px 20px; 
+  display: flex; 
+  align-items: center; 
+  gap: 15px; 
+  position: sticky; 
+  top: 0; 
+  z-index: 100; 
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08); 
+}
+
+.gong-header i { 
+  font-size: 20px; 
+  color: #333; 
+  cursor: pointer; 
+}
+
+.search-box { 
+  flex: 1; 
+  background: #f5f5f5; 
+  padding: 10px 15px; 
+  border-radius: 8px; 
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+}
+
+.search-box input { 
+  border: none; 
+  background: none; 
+  outline: none; 
+  width: 100%; 
+}
+
+.filters { 
+  display: flex; 
+  gap: 10px; 
+  padding: 15px 20px; 
+  background: #fff; 
+  border-bottom: 1px solid #eee; 
+  overflow-x: auto; 
+}
+
+.filter-btn { 
+  border: 1px solid #E50914; 
+  color: #E50914; 
+  padding: 6px 14px; 
+  border-radius: 20px; 
+  font-size: 13px; 
+  font-weight: 600; 
+  background: #fff; 
+  cursor: pointer; 
+  white-space: nowrap; 
+  display: flex; 
+  align-items: center; 
+  gap: 5px; 
+  text-decoration: none; 
+}
+
+.filter-btn.active { 
+  background: #E50914; 
+  color: #fff; 
+}
+
+.section-title { 
+  font-size: 18px; 
+  font-weight: 800; 
+  padding: 20px 20px 10px 20px; 
+  color: #000; 
+  background: #fff; 
+}
+
+.cart-item { 
+  background: #fff; 
+  padding: 15px 20px; 
+  display: flex; 
+  gap: 15px; 
+  border-bottom: 1px solid #f0f0f0; 
+  align-items: center; 
+}
+
+.item-img { 
+  width: 60px; 
+  height: 60px; 
+  border-radius: 8px; 
+  object-fit: cover; 
+}
+
+.item-details { 
+  flex: 1; 
+}
+
+.item-name { 
+  font-size: 15px; 
+  font-weight: 700; 
+  color: #000; 
+  margin-bottom: 4px; 
+}
+
+.item-price { 
+  font-size: 14px; 
+  font-weight: 600; 
+  color: #333; 
+  margin-bottom: 3px; 
+}
+
+.liked { 
+  font-size: 12px; 
+  color: #666; 
+}
+
+.liked i { 
+  color: #E50914; 
+  font-size: 10px; 
+}
+
+.qty-box { 
+  background: #E50914; 
+  color: #fff; 
+  border-radius: 6px; 
+  display: flex; 
+  align-items: center; 
+  padding: 5px 10px; 
+  gap: 12px; 
+}
+
+.qty-box a { 
+  color: #fff; 
+  font-size: 18px; 
+  font-weight: 700; 
+  text-decoration: none; 
+}
+
+.qty-box span { 
+  font-weight: 700; 
+  font-size: 14px; 
+}
+
+.big-item { 
+  background: #fff; 
+  margin: 10px 0; 
+  padding: 15px 20px; 
+  display: flex; 
+  gap: 15px; 
+  border-bottom: 1px solid #f0f0f0; 
+}
+
+.big-item-left { 
+  flex: 1; 
+}
+
+.badge { 
+  font-size: 10px; 
+  font-weight: 700; 
+  padding: 3px 8px; 
+  border-radius: 4px; 
+  display: inline-block; 
+  margin-right: 5px; 
+}
+
+.badge.veg { 
+  background: #22c55e; 
+  color: #fff; 
+}
+
+.badge.best { 
+  background: #FFA500; 
+  color: #fff; 
+}
+
+.rating { 
+  font-size: 12px; 
+  color: #666; 
+  margin: 5px 0; 
+}
+
+.item-desc { 
+  font-size: 12px; 
+  color: #888; 
+  line-height: 1.4; 
+  margin-top: 5px; 
+}
+
+.big-item-right { 
+  position: relative; 
+  min-width: 120px; 
+}
+
+.big-item-img { 
+  width: 120px; 
+  height: 120px; 
+  border-radius: 10px; 
+  object-fit: cover; 
+  background: #eee; /* background add pannen */ 
+}
+
+.big-item-right .qty-box { 
+  position: absolute; 
+  bottom: -10px; 
+  left: 50%; 
+  transform: translateX(-50%); 
+}
+
+.bottom-bar { 
+  position: fixed; 
+  bottom: 0; 
+  left: 0; 
+  right: 0; 
+  background: #E50914; 
+  color: #fff; 
+  padding: 12px 20px; 
+  box-shadow: 0 -4px 15px rgba(229,9,20,0.3); 
+  z-index: 999; 
+}
+
+.bottom-bar-content { 
+  max-width: 600px; 
+  margin: 0 auto; 
+}
+
+.bottom-bar-top { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 5px; 
+}
+
+.bottom-bar-top b { 
+  font-size: 15px; 
+}
+
+.offer-text { 
+  font-size: 12px; 
+  opacity: 0.95; 
+  margin-bottom: 10px; 
+}
+
+.checkout-btn { 
+  width: 100%; 
+  background: #fff; 
+  color: #E50914; 
+  border: none; 
+  padding: 12px; 
+  border-radius: 8px; 
+  font-weight: 800; 
+  font-size: 15px; 
+  cursor: pointer; 
+  text-align: center; 
+  text-decoration: none; 
+  display: block; 
+}
+</style>
+
+<div class="cart-wrapper">
+    <!-- HEADER + SEARCH -->
+    <form method="GET" action="{% url 'cart' %}" class="gong-header">
+        <i class="fa-solid fa-arrow-left" onclick="history.back()"></i>
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" name="q" placeholder="Search in SuperCine" value="{{ search_query }}">
+        </div>
+    </form>
+
+    <!-- FILTERS - LINK AH MAATHITEN -->
+    <div class="filters">
+        <a href="{% url 'cart' %}" class="filter-btn {% if not filter_type %}active{% endif %}"><i class="fa-solid fa-filter"></i> All</a>
+        <a href="{% url 'cart' %}?filter=veg" class="filter-btn {% if filter_type == 'veg' %}active{% endif %}"><i class="fa-solid fa-leaf"></i> Veg</a>
+        <a href="{% url 'cart' %}?filter=nonveg" class="filter-btn {% if filter_type == 'nonveg' %}active{% endif %}"><i class="fa-solid fa-drumstick-bite"></i> Non-veg</a>
+        <a href="{% url 'cart' %}?filter=bestseller" class="filter-btn {% if filter_type == 'bestseller' %}active{% endif %}"><i class="fa-solid fa-award"></i> Bestseller</a>
+    </div>
+
+    <!-- YOUR CART -->
+    <div class="section-title">Your Cart ({{ cart_count }} items)</div>
+    
+    {% for item in cart_items %}
+    <div class="cart-item">
+        <img src="{{ item.image }}" class="item-img" onerror="this.src='/static/images/default-food.jpg'">
+        <div class="item-details">
+            <div class="item-name">{{ item.name }}</div>
+            <div class="item-price">₹{{ item.price }}</div>
+            <div class="liked">From {{ item.theatre_name }} <i class="fa-solid fa-heart"></i></div>
+        </div>
+        <div class="qty-box">
+            <a href="{% url 'update_cart' item.id 'dec' %}">-</a>
+            <span>{{ item.qty }}</span>
+            <a href="{% url 'update_cart' item.id 'inc' %}">+</a>
+        </div>
+    </div>
+    {% empty %}
+    <div style="text-align:center; padding:50px; background:#fff;">Your cart is empty</div>
+    {% endfor %}
+
+    <!-- RECOMMENDED FOR YOU -->
+    <div class="section-title">Recommended for You</div>
+    
+    {% for item in recommended_items %}
+    <div class="big-item">
+        <div class="big-item-left">
+            {% if item.is_veg %}
+            <span class="badge veg">VEG</span>
+            {% else %}
+            <span class="badge" style="background:#E50914; color:#fff;">NON-VEG</span>
+            {% endif %}
+            
+            {% if item.is_bestseller %}
+            <span class="badge best">Bestseller</span>
+            {% endif %}
+            
+            <div class="item-name">{{ item.name }}</div>
+            <div class="rating">★★ 76 ratings</div>
+            <div class="item-price">₹{{ item.price }}</div>
+            <div class="item-desc">{{ item.description|truncatewords:8 }}</div>
+        </div>
+        <div class="big-item-right">
+            <!-- IMAGE FIX: onerror vechuruken -->
+             {% if item.image %}
+    <img src="{{ item.image.url }}" class="big-item-img" onerror="this.src='/static/images/default-food.jpg'">
+    {% else %}
+    <img src="/static/images/default-food.jpg" class="big-item-img">
+    {% endif %}
+            <div class="qty-box">
+                {% if item.cart_qty > 0 %}
+                <a href="{% url 'update_cart' item.id 'dec' %}">-</a>
+                <span>{{ item.cart_qty }}</span>
+                <a href="{% url 'add_to_cart' item.id %}">+</a>
+                {% else %}
+                <a href="{% url 'add_to_cart' item.id %}">+</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div style="text-align:center; padding:30px; background:#fff;">No items found</div>
+    {% endfor %}
+
+</div>
+
+<!-- FIXED BOTTOM BAR -->
+<div class="bottom-bar">
+    <div class="bottom-bar-content">
+        <div class="bottom-bar-top">
+            <b>{{ cart_count }} items added</b>
+            <i class="fa-solid fa-chevron-up"></i>
+        </div>
+        <div class="offer-text">You can apply <b>SUPER50</b> to get 50% OFF up to ₹100</div>
+        <a href="{% url 'checkout' %}" class="checkout-btn">
+            Proceed to Checkout - ₹{{ total|add:10 }}
+        </a>
+    </div>
+</div>
+{% endblock %}

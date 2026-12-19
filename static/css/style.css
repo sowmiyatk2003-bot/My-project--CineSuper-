@@ -1,0 +1,192 @@
+/* ===== DARK / LIGHT MODE VARIABLES ===== */
+:root {
+  --bg-color: #0a0a0a;
+  --text-color: #ffffff;
+  --card-bg: #1a1a1a;
+  --navbar-bg: rgba(0,0,0,0.85);
+  --border-color: #333;
+  --accent-color: #E50914; /* CINESUPER RED */
+  --muted-color: #aaa;
+}
+
+body.light-mode {
+  --bg-color: #f5f5f5;
+  --text-color: #222;
+  --card-bg: #ffffff;
+  --navbar-bg: rgba(255,255,255,0.95);
+  --border-color: #dddddd;
+  --accent-color: #E50914; /* RED same */
+  --muted-color: #555;
+}
+
+/* GENERAL */
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Poppins', sans-serif;
+    padding-top: 70px;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* NAVBAR - FIXED */
+.navbar {
+    background: var(--navbar-bg)!important; /* var(--bg-color) ah maathiten */
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+.navbar-brand {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--accent-color)!important; /* RED */
+}
+.nav-link {
+    color: var(--text-color)!important; /* black ah eduthuten */
+    font-weight: 600;
+    transition: 0.3s;
+}
+.nav-link:hover {
+    color: var(--accent-color)!important; /* RED HOVER */
+    transform: translateY(-2px);
+}
+.nav-link i {
+    color: var(--text-color)!important;
+}
+.nav-link:hover i {
+    color: var(--accent-color)!important;
+}
+
+/* 9 DOTS MENU */
+.menu-grid-btn {
+    background: none;
+    border: none;
+    color: var(--accent-color);
+    font-size: 22px;
+    margin-left: 15px;
+}
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -350px;
+    width: 320px;
+    height: 100%;
+    background: var(--card-bg);
+    border-left: 2px solid var(--accent-color); /* --red-color ah maathiten */
+    transition:.4s;
+    z-index: 9999;
+    padding: 20px;
+    overflow-y: auto;
+}
+.side-menu.active {
+    right: 0;
+}
+
+.side-menu h5 {
+    color: var(--accent-color);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.side-menu a {
+    display: block;
+    color: var(--muted-color);
+    padding: 12px 10px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.side-menu a i {
+    color: var(--accent-color);
+    margin-right: 10px;
+    width: 20px;
+}
+
+.side-menu a:hover {
+    background: var(--border-color);
+    color: var(--accent-color);
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    z-index: 9998;
+}
+
+.overlay.active {
+    display: block;
+}
+
+/* MOVIE CARD */
+.movie-card { 
+    background: var(--card-bg); 
+    border: 1px solid var(--border-color); 
+    border-radius: 15px; 
+}
+.section-title::after { 
+    
+    background: var(--accent-color); 
+}
+
+/* FOOTER - FIXED */
+footer {
+    background: var(--bg-color)!important;
+    border-top: 2px solid var(--accent-color)!important;
+    padding: 40px 0 20px!important; /* 60px to 40px - gap kurachen */
+}
+footer h3 { 
+    color: var(--accent-color)!important; 
+    font-weight: 900; 
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+footer h5, footer h6 { 
+    color: var(--accent-color)!important; 
+    font-weight: 700; 
+    margin-bottom: 15px; /* 20px to 15px */
+    font-size: 18px;
+}
+footer p { 
+    color: var(--muted-color)!important; 
+    font-size: 14px; 
+    line-height: 1.7; /* 1.8 to 1.7 */
+    margin-bottom: 10px;
+}
+footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+footer ul li {
+    margin-bottom: 8px; /* line gap kurachen */
+}
+footer a { 
+    color: var(--muted-color)!important; 
+    text-decoration: none!important; /* UNDERLINE REMOVE */
+    transition: 0.3s;
+    font-size: 14px;
+}
+footer a:hover { 
+    color: var(--accent-color)!important; 
+    padding-left: 5px; /* hover effect */
+}
+footer .social-icons a {
+    color: var(--accent-color)!important;
+    font-size: 20px;
+    margin-right: 15px;
+}
+footer input { 
+    background: var(--card-bg)!important; 
+    border: 1px solid var(--border-color)!important; 
+    color: var(--text-color)!important; 
+}
+footer hr {
+    border-color: var(--border-color)!important;
+    margin: 20px 0!important; /* 30px to 20px */
+}

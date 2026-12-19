@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+.pass-box { 
+    max-width: 500px; 
+    margin: 50px auto; 
+    background: linear-gradient(135deg, #FFD700, #FF0000); 
+    border-radius: 20px; 
+    padding: 30px; 
+    color: #000; 
+    text-align: center; 
+}
+
+.pass-box h2 { 
+    color: #fff; 
+    text-shadow: 1px 1px 2px #000; 
+}
+
+.pass-img { 
+    width: 100%; 
+    border-radius: 15px; 
+    margin: 20px 0; 
+}
+
+.pass-details p { 
+    text-align: left; 
+    font-weight: 700; 
+    margin: 10px 0; 
+}
+</style>
+
+<div class="pass-box">
+    <h2><i class="fa-solid fa-crown"></i> VIP ACCESS PASS</h2>
+    <img src="{{ booking.room.image1.url }}" class="pass-img">
+    <h3>{{ booking.room.name }}</h3>
+    <div class="pass-details">
+        <p><i class="fa-solid fa-user"></i> Name: {{ booking.user.name }}</p>
+        <p><i class="fa-solid fa-calendar"></i> Date: {{ booking.booking_date }}</p>
+        <p><i class="fa-solid fa-clock"></i> Time: {{ booking.booking_time }} for {{ booking.hours }} Hours</p>
+        <p><i class="fa-solid fa-users"></i> Persons: {{ booking.persons }}</p>
+    </div>
+    <div style="margin-top:20px;">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data={{ booking.id }}" alt="">
+        <p>Scan at Entry</p>
+    </div>
+</div>
+{% endblock %}

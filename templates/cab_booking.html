@@ -1,0 +1,334 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+body {
+    background: #000000; /* CHANGED: Full Black */
+    color: #e5e5e5;
+    font-family: Arial, sans-serif;
+}
+
+.cab-wrapper {
+    max-width: 1150px; 
+    margin: 40px auto; 
+    padding: 0 20px;
+}
+
+.cab-header {
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    margin-bottom: 25px;
+}
+
+.cab-header a {
+    color: #e5e5e5; 
+    font-size: 20px; 
+    text-decoration: none;
+}
+.cab-header a:hover { color: #E50914; }
+
+.cab-header h2 {
+    color: #fff; 
+    font-size: 26px; 
+    font-weight: 700;
+    margin: 0;
+}
+
+.container-2col {
+    display: grid; 
+    grid-template-columns: 1.2fr 0.8fr; /* left konjam perusa */
+    gap: 25px;
+}
+
+.left-card, .right-card {
+    background: #141414; /* CHANGED: konjam light black */
+    border: 1px solid #222; 
+    border-radius: 8px; 
+    padding: 20px;
+}
+
+.loc-box {
+    margin-bottom: 20px;
+    padding-left: 10px;
+    border-left: 2px solid #333;
+}
+
+.loc-box p {
+    color: #8c8c8c; 
+    font-size: 13px; 
+    margin: 0 0 6px 0;
+}
+
+.loc-box h5 {
+    color: #fff; 
+    font-size: 15px; 
+    font-weight: 600; 
+    margin: 0; 
+    display: flex; 
+    gap: 8px;
+    align-items: center;
+}
+
+.dot-green { color: #22c55e; } /* Green */
+.dot-red { color: #E50914; } /* BMS Red */
+
+.time-box {
+    background: #222; 
+    padding: 14px; 
+    border-radius: 6px; 
+    margin: 20px 0;
+}
+
+.time-box p {
+    color: #8c8c8c; 
+    font-size: 12px;
+    margin: 0 0 4px 0;
+}
+
+.time-box h5 {
+    color: #fff; 
+    font-size: 16px; 
+    margin: 0;
+    font-weight: 600;
+}
+
+.car-selected {
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    background: #222; 
+    padding: 15px; 
+    border-radius: 8px;
+}
+
+.car-selected img {
+    width: 80px; 
+    height: 45px; 
+    object-fit: contain;
+}
+
+.car-selected h4 {
+    color: #fff;
+    margin: 0; 
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.car-selected p {
+    color: #8c8c8c; 
+    margin: 3px 0 0 0; 
+    font-size: 13px;
+}
+
+.right-card h4 {
+    color: #fff;
+    margin-bottom: 15px; 
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-control {
+    background: #222; 
+    color: #fff; 
+    border: 1px solid #333; 
+    border-radius: 6px; 
+    padding: 12px; 
+    width: 100%; 
+    font-size: 14px;
+}
+
+.form-control:focus {
+    border-color: #E50914;
+    outline: none;
+    background: #222;
+    color: #fff;
+    box-shadow: none;
+}
+
+.form-control::placeholder {
+    color: #777;
+}
+
+.fare-box {
+    background: #222; 
+    padding: 15px; 
+    border-radius: 6px; 
+    margin-top: 15px;
+}
+
+.fare-row {
+    display: flex; 
+    justify-content: space-between; 
+    margin-bottom: 10px; 
+    font-size: 14px;
+    color: #ccc;
+}
+
+.fare-row.total {
+    font-size: 20px; 
+    font-weight: 800; 
+    color: #fff; /* Total white */
+    border-top: 1px solid #333; 
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.fare-row .green {
+    color: #22c55e;
+}
+
+.driver-box {
+    background: #222; 
+    border: 1px solid #333; /* dashed remove */
+    padding: 12px; 
+    border-radius: 6px; 
+    margin: 15px 0; 
+    text-align: center;
+}
+
+.driver-box h6 {
+    color: #fff;
+    font-size: 14px; 
+    margin: 0 0 5px 0;
+    font-weight: 700;
+}
+
+.driver-box p {
+    color: #8c8c8c; 
+    font-size: 12px; 
+    margin: 0;
+}
+
+.btn-book-final {
+    background: #E50914; /* BMS Red */
+    color: #fff;
+    width: 100%; 
+    padding: 14px; 
+    border: none; 
+    border-radius: 8px; 
+    font-weight: 700; 
+    font-size: 16px; 
+    margin-top: 10px; 
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-book-final:hover {
+    background: #f6121d;
+}
+
+.payment {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    font-size: 14px; 
+    margin: 15px 0;
+    color: #ccc;
+}
+
+.payment .cash {
+    color: #22c55e; /* Green for cash */
+    display: flex; 
+    align-items: center; 
+    gap: 5px;
+    font-weight: 600;
+}
+</style>
+
+<div class="cab-wrapper">
+    <div class="cab-header">
+        <a href="{% url 'cab_list' %}"><i class="fa-solid fa-arrow-left"></i></a>
+        <h2>Review Booking</h2>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="container-2col">
+            <!-- LEFT SIDE -->
+            <div>
+                <div class="left-card">
+                    <p style="color:#8c8c8c; font-size:13px; margin-bottom:20px;">Local • {{ distance }} km • Approx 15 mins</p>
+                    
+                    <div class="loc-box">
+                        <p><i class="fa-solid fa-circle-dot dot-green"></i> Pickup location</p>
+                        <h5>{{ from_loc }}</h5>
+                    </div>
+
+                    <div class="loc-box">
+                        <p><i class="fa-solid fa-location-dot dot-red"></i> Drop location</p>
+                        <h5>{{ to_loc }}</h5>
+                    </div>
+
+                    <div class="time-box">
+                        <p>Pickup Time</p>
+                        <h5>{{ pickup_time }}</h5>
+                    </div>
+                </div>
+
+                <div class="left-card" style="margin-top:20px;">
+                    <div class="car-selected">
+                        <img src="{% static 'images/about-img1.png' %}" alt="car">
+                        <div>
+                            <h4>{{ car_type }}</h4>
+                            <p>4 seats • {{ distance }} km</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="right-card">
+                <h4>Contact Details</h4>
+                <div class="form-group">
+                    <input type="text" name="name" class="form-control" placeholder="Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" name="phone" class="form-control" placeholder="Mobile number" maxlength="10" required>
+                </div>
+
+                <div class="payment">
+                    <span>Payment Method</span>
+                    <span class="cash"><i class="fa-solid fa-wallet"></i> By Cash</span>
+                </div>
+
+                <div class="fare-box">
+                    <div class="fare-row">
+                        <span>Estimated fare</span>
+                        <span>₹{{ base_fare }}-{{ base_fare|add:40 }}</span>
+                    </div>
+                    <div class="fare-row">
+                        <span>Coupon & Offer</span>
+                        <span class="green">- ₹0</span>
+                    </div>
+                    <div class="fare-row total">
+                        <span>Total</span>
+                        <span>₹{{ base_fare }}-{{ base_fare|add:40 }}</span>
+                    </div>
+                    <div class="fare-row" style="background:#2a2a2a; padding:8px; border-radius:6px; margin-top:10px; font-size:12px;">
+                        <span><i class="fa-solid fa-info-circle"></i> Additional km fee</span>
+                        <span>₹21</span>
+                    </div>
+                </div>
+                
+                <input type="hidden" name="pickup" value="{{ from_loc }}">
+                <input type="hidden" name="time" value="{{ pickup_time }}">
+                <input type="hidden" name="passengers" value="1">
+
+                <div class="driver-box">
+                    <h6><i class="fa-solid fa-user-tie"></i> Driver Details</h6>
+                    <p>Driver will be auto-assigned in 2 mins. Check 'My Orders' for details.</p>
+                </div>
+                
+                <button type="submit" class="btn-book-final">Confirm Booking</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

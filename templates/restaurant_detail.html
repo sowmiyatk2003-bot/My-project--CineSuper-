@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+body {
+    background: #000; /* Full black */
+    color: #e0e0e0;
+}
+.rest-page { background:#000; padding:0; }
+
+/* 1. BANNER - BMS DARK OVERLAY */
+.rest-banner {
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.85) 100%), url('{{ restaurant.image.url }}') center/cover; /* idhu dhan mukkiyam */
+    height: 320px;
+    color: white;
+    padding: 30px 60px;
+    display: flex;
+    align-items: flex-end;
+}
+
+.rest-banner-info h1 {
+    font-size: 42px;
+    margin: 0 0 10px 0;
+    font-weight: 800;
+    color: #fff;
+}
+
+.rest-banner-info p {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    color: #ccc;
+}
+
+.rating-badge { 
+    background: #1ba94c; /* BMS green */
+    color: #fff; 
+    font-size: 14px; 
+    font-weight: 700; 
+    padding: 5px 10px; 
+    border-radius: 6px; 
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: 15px;
+}
+
+.info-tag {
+    font-size: 15px;
+    margin-right: 15px;
+    color: #ddd;
+}
+
+/* 2. MENU SECTION */
+.menu-container {
+    padding: 30px 60px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.menu-section h3 {
+    font-size: 28px;
+    margin-bottom: 25px;
+    border-left: 4px solid #E50914; /* BMS RED line */
+    padding-left: 15px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.menu-item { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: flex-start; 
+    border-bottom: 1px solid #222; /* thin line */
+    padding: 25px 0; /* konjam gap kuduthen */
+    gap: 20px;
+    transition: all 0.2s;
+}
+
+.menu-item:hover {
+    background: #111; /* hover la konjam light */
+}
+
+.menu-details h4 {
+    margin: 0 0 6px 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.menu-details .price {
+    margin: 0 0 8px 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #ff8c00; /* BMS ORANGE price */
+}
+
+.menu-details .desc {
+    margin: 0;
+    font-size: 14px;
+    color: #999; /* description grey */
+    line-height: 1.5;
+    max-width: 550px;
+}
+
+.menu-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 130px;
+}
+
+.menu-action img { 
+    width: 120px; 
+    height: 120px; 
+    border-radius: 12px; 
+    object-fit: cover; 
+    border: 1px solid #333;
+}
+
+.btn-add { 
+    background: transparent; 
+    color: #1ba94c; /* GREEN BUTTON */
+    border: 1px solid #1ba94c; 
+    padding: 8px 25px; 
+    font-weight: 700; 
+    border-radius: 8px; 
+    text-decoration:none; 
+    font-size: 14px;
+    width: 120px;
+    text-align: center;
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+
+.btn-add:hover { 
+    background:#1ba94c; 
+    color:#fff; 
+}
+</style>
+
+<div class="rest-page">
+    <!-- BANNER -->
+    <div class="rest-banner">
+        <div class="rest-banner-info">
+            <h1>{{ restaurant.name }}</h1>
+            <p><i class="fa-solid fa-location-dot"></i> {{ restaurant.category }} - {{ restaurant.address }}</p>
+            <div>
+                <span class="rating-badge">{{ restaurant.rating }} <i class="fa-solid fa-star"></i></span>
+                <span class="info-tag"><i class="fa-solid fa-clock"></i> {{ restaurant.delivery_time }} mins</span>
+                <span class="info-tag"><i class="fa-solid fa-indian-rupee-sign"></i> {{ restaurant.price_for_one }} for one</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENU -->
+    <div class="menu-container">
+        <div class="menu-section">
+            <h3>Menu</h3>
+            {% for item in menu_items %}
+            <div class="menu-item">
+                <div class="menu-details">
+                    <h4>{{ item.name }}</h4>
+                    <p class="price">₹{{ item.price }}</p>
+                    <p class="desc">{{ item.description }}</p>
+                </div>
+                <div class="menu-action">
+                    {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}">
+                    {% else %}
+                    <img src="https://via.placeholder.com/120x120/222222/888?text=Food" alt="food">
+                    {% endif %}
+                    <a href="{% url 'add_to_cart' item.id %}" class="btn-add">ADD</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
